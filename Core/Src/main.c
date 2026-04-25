@@ -26,8 +26,9 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "jy61p.h"
 #include <stdio.h>
+#include "filter.h"
+//#include "jy61p.h"
 
 /* USER CODE END Includes */
 
@@ -49,7 +50,9 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+uint32_t encoder_counter = 0;
+PT1Filter_t encoder_filter;
+float moter_speed = 0.0f;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -60,7 +63,20 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+PT1Filter_t moter_pt1;
+int __io_putchar(int ch) {
+  HAL_UART_Transmit(&huart1, (uint8_t*)&ch, 1, 100);
+  return ch;
+}
+//定时器回调函数
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
+  if (htim->Instance == TIM3) {
+  encoder_counter = __HAL_TIM_GET_COUNTER(&htim1);//以1000Hz的频率记录数据
+   moter_speed  = PT1Filter_Apply(&moter_pt1, moter_speed);
 
+  __HAL_TIM_SET_COUNTER(&htim1,0);
+ }
+}
 /* USER CODE END 0 */
 
 /**
@@ -97,10 +113,18 @@ int main(void)
   MX_TIM2_Init();
   MX_USART2_UART_Init();
   MX_I2C2_Init();
+  MX_TIM1_Init();
+  MX_TIM3_Init();
+  MX_TIM4_Init();
   /* USER CODE BEGIN 2 */
-
-   static uint8_t rx_byte;
-  HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
+  HAL_TIM_Encoder_Start(&htim1, TIM_CHANNEL_ALL);
+  HAL_TIM_Base_Start_IT(&htim3);//定时器中断
+  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);// 启动CH1 (PA5)
+  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);  // 启动CH2 (PA1)
+__HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, 750);  // 75%
+  PT1Filter_InitWithFreq(&moter_pt1, 5, 50);
+  //static uint8_t rx_byte;
+  //HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
 
 
   /* USER CODE END 2 */
@@ -109,13 +133,22 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+    char buffer[50];
+    // 输出 Last 值
+    int len = snprintf(buffer, sizeof(buffer), "Last: %lu\r\n", encoder_counter);
+   // HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 100);
+
+    // 输出 Now 值
+     //int len = snprintf(buffer, sizeof(buffer), "Now: %lu\r\n", __HAL_TIM_GET_COUNTER(&htim1));
+    HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 1000);
+    HAL_Delay(50);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    char buffer[100];
-    int len = snprintf(buffer, sizeof(buffer), "Roll: %.2f, Pitch: %.2f, Yaw: %.2f\r\n", Roll, Pitch, Yaw);
-    HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 100);
-    HAL_Delay(500);
+    //char buffer[100];
+    //int len = snprintf(buffer, sizeof(buffer), "Roll: %.2f, Pitch: %.2f, Yaw: %.2f\r\n", Roll, Pitch, Yaw);
+    //HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 100);
+    //HAL_Delay(500);
 
   }
   /* USER CODE END 3 */

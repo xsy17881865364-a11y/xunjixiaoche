@@ -17,7 +17,7 @@
 #define IN2_CH TIM_CHANNEL_2
 
 /** @brief 最大速度值 */
-#define MAX_SPEED 100
+#define MAX_SPEED 999
 
 
 /** @brief 当前衰减模式 */

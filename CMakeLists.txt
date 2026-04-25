@@ -40,6 +40,7 @@ add_executable(${CMAKE_PROJECT_NAME}
         Core/Inc/font.h
         Core/Src/font.c
         Core/Src/main.c
+        Core/Src/filter.c
 )
 
 # Add STM32CubeMX generated sources
