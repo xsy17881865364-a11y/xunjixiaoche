@@ -28,6 +28,7 @@
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
 #include "filter.h"
+#include "dianjiPID.h"
 //#include "jy61p.h"
 
 /* USER CODE END Includes */
@@ -53,6 +54,8 @@
 uint32_t encoder_counter = 0;
 PT1Filter_t encoder_filter;
 float moter_speed = 0.0f;
+PT1Filter_t moter_pt1;
+PID moter_pid;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -63,7 +66,6 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-PT1Filter_t moter_pt1;
 int __io_putchar(int ch) {
   HAL_UART_Transmit(&huart1, (uint8_t*)&ch, 1, 100);
   return ch;
@@ -73,8 +75,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
   if (htim->Instance == TIM3) {
   encoder_counter = __HAL_TIM_GET_COUNTER(&htim1);//以1000Hz的频率记录数据
    moter_speed  = PT1Filter_Apply(&moter_pt1, moter_speed);
+    PID_location(&moter_pid,moter_speed);
+    __HAL_TIM_SET_COUNTER(&htim1,0);
 
-  __HAL_TIM_SET_COUNTER(&htim1,0);
  }
 }
 /* USER CODE END 0 */
@@ -121,27 +124,25 @@ int main(void)
   HAL_TIM_Base_Start_IT(&htim3);//定时器中断
   HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);// 启动CH1 (PA5)
   HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);  // 启动CH2 (PA1)
-__HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, 750);  // 75%
-  PT1Filter_InitWithFreq(&moter_pt1, 5, 50);
+__HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, 500);  // 75%
+  PT1Filter_InitWithFreq(&moter_pt1, 5, 100);//滤波器
+  PID_init(&moter_pid,2,0,0,0.01,2000);//PID结构体
+  moter_pid.target = 50;
   //static uint8_t rx_byte;
   //HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
-
-
   /* USER CODE END 2 */
-
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+    // ... existing code ...
     char buffer[50];
-    // 输出 Last 值
-    int len = snprintf(buffer, sizeof(buffer), "Last: %lu\r\n", encoder_counter);
-   // HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 100);
-
-    // 输出 Now 值
-     //int len = snprintf(buffer, sizeof(buffer), "Now: %lu\r\n", __HAL_TIM_GET_COUNTER(&htim1));
+    // 合并输出 Last 和 Now 值
+    int len = snprintf(buffer, sizeof(buffer), "%lu,%.2f\n",encoder_counter,moter_pid.out);
     HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 1000);
-    HAL_Delay(50);
+    HAL_Delay(100);
+// ... existing code ...
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

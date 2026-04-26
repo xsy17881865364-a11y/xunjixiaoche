@@ -41,6 +41,8 @@ add_executable(${CMAKE_PROJECT_NAME}
         Core/Src/font.c
         Core/Src/main.c
         Core/Src/filter.c
+        Core/Src/dianjiPID.c
+        Core/Inc/dianjiPID.h
 )
 
 # Add STM32CubeMX generated sources
