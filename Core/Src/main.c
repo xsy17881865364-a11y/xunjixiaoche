@@ -136,7 +136,7 @@ int main(void)
   HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);// 启动CH1 (PA5)
   HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);  // 启动CH2 (PA1)
   PT1Filter_InitWithFreq(&moter_pt1, 5, 100);//滤波器
-  PID_init(&moter_pid,2,2.0,0,0.01,2000);//PID结构体
+  PID_init(&moter_pid,2,2.0,0,0.01,250);//PID结构体
   moter_pid.target = 20;
   //static uint8_t rx_byte;
   //HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
