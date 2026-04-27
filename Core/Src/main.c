@@ -51,8 +51,6 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-uint32_t encoder_counter = 0;
-PT1Filter_t encoder_filter;
 float moter_speed = 0.0f;
 PT1Filter_t moter_pt1;
 PID moter_pid;
@@ -71,15 +69,28 @@ int __io_putchar(int ch) {
   return ch;
 }
 //定时器回调函数
+//定时器回调函数
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
   if (htim->Instance == TIM3) {
-  encoder_counter = __HAL_TIM_GET_COUNTER(&htim1);//以1000Hz的频率记录数据
-   moter_speed  = PT1Filter_Apply(&moter_pt1, moter_speed);
-    PID_location(&moter_pid,moter_speed);
-    __HAL_TIM_SET_COUNTER(&htim1,0);
+    moter_speed = __HAL_TIM_GET_COUNTER(&htim1);           // 先读编码器到 moter_speed
+    moter_speed = PT1Filter_Apply(&moter_pt1, moter_speed); // 再滤波 moter_speed
+    PID_location(&moter_pid,moter_speed);                   // PID计算
+    // 前馈 + PID修正：前馈提供基础PWM，PID输出进行微调
+    // float ctr_input = 1000;
+    // 临时测试：直接给最大PWM，看电机最大速度
+    float ctr_input = moter_pid.target * 22 + moter_pid.out;
+    //限幅处理：确保PWM值在合理范围内
+    if(ctr_input >= 1000) ctr_input = 1000;
+    else if(ctr_input <= 0) ctr_input = 0;
+
+    // 将控制量写入PWM寄存器，真正驱动电机
+    __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, (uint32_t)ctr_input);
+
+    __HAL_TIM_SET_COUNTER(&htim1,0);  // 清零编码器计数器
 
  }
 }
+
 /* USER CODE END 0 */
 
 /**
@@ -124,10 +135,9 @@ int main(void)
   HAL_TIM_Base_Start_IT(&htim3);//定时器中断
   HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);// 启动CH1 (PA5)
   HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);  // 启动CH2 (PA1)
-__HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, 500);  // 75%
   PT1Filter_InitWithFreq(&moter_pt1, 5, 100);//滤波器
-  PID_init(&moter_pid,2,0,0,0.01,2000);//PID结构体
-  moter_pid.target = 50;
+  PID_init(&moter_pid,2,2.0,0,0.01,2000);//PID结构体
+  moter_pid.target = 20;
   //static uint8_t rx_byte;
   //HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
   /* USER CODE END 2 */
@@ -138,10 +148,15 @@ __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, 500);  // 75%
   {
     // ... existing code ...
     char buffer[50];
-    // 合并输出 Last 和 Now 值
-    int len = snprintf(buffer, sizeof (buffer), "%lu,%.2f\n",encoder_counter,moter_pid.out);
+    // 串口输出格式：滤波后速度,目标值,PID输出
+    // moter_speed: 当前电机速度（编码器计数值，经过PT1滤波）
+    // moter_pid.target: PID目标设定值
+    // moter_pid.out: PID控制器输出（修正量）
+    int len = snprintf(buffer, sizeof (buffer), "%.2f,%.2f,%.2f\n", moter_speed, moter_pid.target, moter_pid.out);
     HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 1000);
     HAL_Delay(100);
+// ... existing code ...
+
 // ... existing code ...
 
     /* USER CODE END WHILE */
