@@ -131,6 +131,7 @@ __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, 500);  // 75%
   //static uint8_t rx_byte;
   //HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
   /* USER CODE END 2 */
+
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
@@ -138,7 +139,7 @@ __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, 500);  // 75%
     // ... existing code ...
     char buffer[50];
     // 合并输出 Last 和 Now 值
-    int len = snprintf(buffer, sizeof(buffer), "%lu,%.2f\n",encoder_counter,moter_pid.out);
+    int len = snprintf(buffer, sizeof (buffer), "%lu,%.2f\n",encoder_counter,moter_pid.out);
     HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 1000);
     HAL_Delay(100);
 // ... existing code ...
