@@ -27,8 +27,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
-#include "filter.h"
-#include "dianjiPID.h"
+#include "drv8833.h"
 //#include "jy61p.h"
 
 /* USER CODE END Includes */
@@ -51,9 +50,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-float moter_speed = 0.0f;
-PT1Filter_t moter_pt1;
-PID moter_pid;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -68,27 +65,12 @@ int __io_putchar(int ch) {
   HAL_UART_Transmit(&huart1, (uint8_t*)&ch, 1, 100);
   return ch;
 }
-//定时器回调函数
-//定时器回调函数
+
+// 定时器回调函数 - PID控制循环
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
   if (htim->Instance == TIM3) {
-    moter_speed = __HAL_TIM_GET_COUNTER(&htim1);           // 先读编码器到 moter_speed
-    moter_speed = PT1Filter_Apply(&moter_pt1, moter_speed); // 再滤波 moter_speed
-    PID_location(&moter_pid,moter_speed);                   // PID计算
-    // 前馈 + PID修正：前馈提供基础PWM，PID输出进行微调
-    // float ctr_input = 1000;
-    // 临时测试：直接给最大PWM，看电机最大速度
-    float ctr_input = moter_pid.target * 22 + moter_pid.out;
-    //限幅处理：确保PWM值在合理范围内
-    if(ctr_input >= 1000) ctr_input = 1000;
-    else if(ctr_input <= 0) ctr_input = 0;
-
-    // 将控制量写入PWM寄存器，真正驱动电机
-    __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, (uint32_t)ctr_input);
-
-    __HAL_TIM_SET_COUNTER(&htim1,0);  // 清零编码器计数器
-
- }
+    DRV8833_PID_ControlLoop();
+  }
 }
 
 /* USER CODE END 0 */
@@ -130,14 +112,17 @@ int main(void)
   MX_TIM1_Init();
   MX_TIM3_Init();
   MX_TIM4_Init();
+
   /* USER CODE BEGIN 2 */
-  HAL_TIM_Encoder_Start(&htim1, TIM_CHANNEL_ALL);
-  HAL_TIM_Base_Start_IT(&htim3);//定时器中断
-  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);// 启动CH1 (PA5)
-  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);  // 启动CH2 (PA1)
-  PT1Filter_InitWithFreq(&moter_pt1, 5, 100);//滤波器
-  PID_init(&moter_pid,2,2.0,0,0.01,250);//PID结构体
-  moter_pid.target = 20;
+  // 初始化DRV8833（内部包含PID、滤波器、编码器等初始化）
+  DRV8833_Init();
+
+  // 启动定时器中断（PID控制循环）
+  HAL_TIM_Base_Start_IT(&htim3);
+
+  // 设置目标速度
+  DRV8833_SetTargetSpeed(20.0f);
+
   //static uint8_t rx_byte;
   //HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
   /* USER CODE END 2 */
@@ -146,27 +131,18 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    // ... existing code ...
+    // 串口输出调试信息
     char buffer[50];
-    // 串口输出格式：滤波后速度,目标值,PID输出
-    // moter_speed: 当前电机速度（编码器计数值，经过PT1滤波）
-    // moter_pid.target: PID目标设定值
-    // moter_pid.out: PID控制器输出（修正量）
-    int len = snprintf(buffer, sizeof (buffer), "%.2f,%.2f,%.2f\n", moter_speed, moter_pid.target, moter_pid.out);
+    int len = snprintf(buffer, sizeof(buffer), "%.2f,%.2f,%.2f\n",
+                       DRV8833_GetTargetSpeed(),
+                       DRV8833_GetCurrentSpeed(),
+                       DRV8833_GetPWMOutput());
     HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 1000);
     HAL_Delay(100);
-// ... existing code ...
-
-// ... existing code ...
-
+    DRV8833_SetTargetSpeed(20.0f);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    //char buffer[100];
-    //int len = snprintf(buffer, sizeof(buffer), "Roll: %.2f, Pitch: %.2f, Yaw: %.2f\r\n", Roll, Pitch, Yaw);
-    //HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 100);
-    //HAL_Delay(500);
-
   }
   /* USER CODE END 3 */
 }
