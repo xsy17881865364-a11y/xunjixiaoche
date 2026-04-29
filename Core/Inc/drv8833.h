@@ -29,6 +29,7 @@ void DRV8833_SetDecayMode(DecayMode mode);
  * @note 只支持前进，不支持反转；传入负值会被自动设为0
  */
 void DRV8833_SetTargetSpeed(float target_speed);
+float DRV8833_GetCurrentRPM(void);
 
 /**
  * @brief 获取当前目标速度

@@ -130,12 +130,12 @@ int main(void)
     // 串口输出调试信息
     char buffer[50];
     int len = snprintf(buffer, sizeof(buffer), "%.2f,%.2f,%.2f\n",
-                       DRV8833_GetTargetSpeed(),
+                       DRV8833_GetCurrentRPM(),
                        DRV8833_GetCurrentSpeed(),
                        DRV8833_GetPWMOutput());
     HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 1000);
     HAL_Delay(100);
-    DRV8833_SetTargetSpeed(+40.0f);
+    DRV8833_SetTargetSpeed(+20.0f);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

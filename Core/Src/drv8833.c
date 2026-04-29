@@ -20,7 +20,6 @@
 
 /** PWM最大值（对应TIM2的Period=999） */
 #define MAX_PWM         999
-
 /** PID控制参数 */
 #define PID_KP          0.8f    /**< 比例系数 */
 #define PID_KI          0.2f    /**< 积分系数 */
@@ -33,7 +32,7 @@
 #define FILTER_SAMPLE_FREQ  100.0f
 
 /** 最大期望速度（编码器计数/10ms），对应100%速度 */
-#define MAX_TARGET_SPEED  35.0f
+#define MAX_TARGET_SPEED  42.0f
 
 /* ==================== 静态变量 ==================== */
 
@@ -156,6 +155,11 @@ void DRV8833_SetTargetSpeed(float percent)
     // 转换为实际速度值并设置给PID
     motor_pid.target = PercentToSpeed(percent);
 }
+float DRV8833_GetCurrentRPM(void)
+{
+        return target_percent * MAX_TARGET_SPEED/100;
+}
+
 
 /**
  * @brief 获取当前目标速度百分比
