@@ -7,46 +7,26 @@
  * @brief 衰减模式枚举
  */
 typedef enum {
-    SLOW_DECAY,  /**< 慢衰减模式 */
-    FAST_DECAY   /**< 快衰减模式 */
+    SLOW_DECAY = 0,  /**< 慢衰减模式（默认） */
+    FAST_DECAY = 1   /**< 快衰减模式 */
 } DecayMode;
 
 /**
- * @brief 初始化DRV8833
+ * @brief 初始化DRV8833电机驱动
+ * @note 内部会自动初始化PWM、编码器、滤波器、PID控制器
  */
 void DRV8833_Init(void);
 
 /**
  * @brief 设置衰减模式
- * @param mode 衰减模式
+ * @param mode 衰减模式（SLOW_DECAY 或 FAST_DECAY）
  */
 void DRV8833_SetDecayMode(DecayMode mode);
 
 /**
- * @brief 控制电机前进（开环控制，不使用PID）
- * @param speed 速度值（0-999）
- */
-void DRV8833_Forward(uint16_t speed);
-
-/**
- * @brief 控制电机后退（开环控制，不使用PID）
- * @param speed 速度值（0-999）
- */
-void DRV8833_Backward(uint16_t speed);
-
-/**
- * @brief 电机刹车
- */
-void DRV8833_Brake(void);
-
-/**
- * @brief 电机滑行
- */
-void DRV8833_Coast(void);
-
-/**
- * @brief 设置电机目标速度（用户通过此函数告诉PID目标）
- * @param target_speed 目标速度值
+ * @brief 设置电机目标速度（唯一的控制接口）
+ * @param target_speed 目标速度值（单位：编码器计数/10ms），必须 >= 0
+ * @note 只支持前进，不支持反转；传入负值会被自动设为0
  */
 void DRV8833_SetTargetSpeed(float target_speed);
 
@@ -58,24 +38,19 @@ float DRV8833_GetTargetSpeed(void);
 
 /**
  * @brief 获取当前实际速度
- * @return 实际速度值
+ * @return 实际速度值（单位：编码器计数/10ms）
  */
 float DRV8833_GetCurrentSpeed(void);
 
 /**
  * @brief 获取当前PWM输出值（用于调试）
- * @return 当前PWM值
+ * @return 当前PWM值（范围：0-999）
  */
 float DRV8833_GetPWMOutput(void);
 
 /**
- * @brief PID直接控制电机输出（由PID调用）
- * @param pwm_value PWM值（0-999）
- */
-void DRV8833_PID_ControlMotor(float pwm_value);
-
-/**
- * @brief PID控制周期调用函数（需在定时器中断中调用）
+ * @brief PID控制周期调用函数
+ * @note 必须在定时器中断中调用（建议10ms周期）
  */
 void DRV8833_PID_ControlLoop(void);
 

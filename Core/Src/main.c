@@ -119,10 +119,6 @@ int main(void)
 
   // 启动定时器中断（PID控制循环）
   HAL_TIM_Base_Start_IT(&htim3);
-
-  // 设置目标速度
-  DRV8833_SetTargetSpeed(20.0f);
-
   //static uint8_t rx_byte;
   //HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
   /* USER CODE END 2 */
@@ -139,7 +135,7 @@ int main(void)
                        DRV8833_GetPWMOutput());
     HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 1000);
     HAL_Delay(100);
-    DRV8833_SetTargetSpeed(20.0f);
+    DRV8833_SetTargetSpeed(+40.0f);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
