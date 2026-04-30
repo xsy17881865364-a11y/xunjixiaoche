@@ -27,6 +27,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
+#include <stdlib.h>
 #include "drv8833.h"
 //#include "jy61p.h"
 
@@ -50,13 +51,24 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+// 串口接收缓冲区
+uint8_t rx_buffer[32];
+uint8_t rx_index = 0;
+uint8_t rx_byte;
+uint8_t data_ready = 0;
 
+// 电机控制参数
+float left_speed = 0.0f;
+float right_speed = 0.0f;
+float base_speed = 0.0f;
+float diff_speed = 0.0f;
+uint8_t control_mode = 0;  // 0=独立控制, 1=差速控制
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 /* USER CODE BEGIN PFP */
-
+void ProcessSerialCommand(uint8_t *data, uint8_t len);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -70,6 +82,92 @@ int __io_putchar(int ch) {
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
   if (htim->Instance == TIM3) {
     DRV8833_PID_ControlLoop();
+  }
+}
+
+// 串口接收中断回调函数
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
+  if (huart->Instance == USART1) {
+    if (rx_byte == '\n' || rx_byte == '\r') {
+      if (rx_index > 0) {
+        rx_buffer[rx_index] = '\0';
+        data_ready = 1;
+      }
+    } else if (rx_index < sizeof(rx_buffer) - 1) {
+      rx_buffer[rx_index++] = rx_byte;
+    }
+    HAL_UART_Receive_IT(&huart1, &rx_byte, 1);
+  }
+}
+
+// 处理串口命令
+void ProcessSerialCommand(uint8_t *data, uint8_t len) {
+  char cmd = data[0];
+  float value = 0.0f;
+  
+  if (len > 1) {
+    value = atof((char*)&data[1]);
+  }
+  
+  switch (cmd) {
+    case 'L':  // 设置左轮速度: L50, L-30
+    case 'l':
+      left_speed = value;
+      control_mode = 0;
+      DRV8833_SetLeftSpeed(left_speed);
+      printf("[OK] 左轮速度设置为: %.1f%%\r\n", left_speed);
+      break;
+      
+    case 'R':  // 设置右轮速度: R50, R-30
+    case 'r':
+      right_speed = value;
+      control_mode = 0;
+      DRV8833_SetRightSpeed(right_speed);
+      printf("[OK] 右轮速度设置为: %.1f%%\r\n", right_speed);
+      break;
+      
+    case 'B':  // 设置基础速度: B50
+    case 'b':
+      base_speed = value;
+      control_mode = 1;
+      DRV8833_SetDifferential(base_speed, diff_speed);
+      printf("[OK] 基础速度设置为: %.1f%%\r\n", base_speed);
+      break;
+      
+    case 'D':  // 设置差速: D20, D-20
+    case 'd':
+      diff_speed = value;
+      control_mode = 1;
+      DRV8833_SetDifferential(base_speed, diff_speed);
+      printf("[OK] 差速设置为: %.1f%%\r\n", diff_speed);
+      break;
+      
+    case 'S':  // 停止所有电机
+    case 's':
+      left_speed = 0;
+      right_speed = 0;
+      base_speed = 0;
+      diff_speed = 0;
+      DRV8833_SetLeftSpeed(0);
+      DRV8833_SetRightSpeed(0);
+      printf("[OK] 电机已停止\r\n");
+      break;
+      
+    case 'H':  // 帮助信息
+    case 'h':
+      printf("\r\n========== 命令帮助 ==========\r\n");
+      printf("L<value>  - 设置左轮速度 (例: L50, L-30)\r\n");
+      printf("R<value>  - 设置右轮速度 (例: R50, R-30)\r\n");
+      printf("B<value>  - 设置基础速度 (例: B50)\r\n");
+      printf("D<value>  - 设置差速 (例: D20, D-20)\r\n");
+      printf("S         - 停止所有电机\r\n");
+      printf("H         - 显示帮助信息\r\n");
+      printf("==============================\r\n\r\n");
+      break;
+      
+    default:
+      printf("[错误] 未知命令: %c (发送H查看帮助)\r\n", cmd);
+      break;
   }
 }
 
@@ -119,27 +217,45 @@ int main(void)
 
   // 启动定时器中断（PID控制循环）
   HAL_TIM_Base_Start_IT(&htim3);
-  //static uint8_t rx_byte;
-  //HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
+  
+  // 启动串口接收中断
+  HAL_UART_Receive_IT(&huart1, &rx_byte, 1);
+  
+  printf("\r\n========================================\r\n");
+  printf("DRV8833 双电机驱动测试程序\r\n");
+  printf("========================================\r\n");
+  printf("串口命令控制模式\r\n");
+  printf("发送H查看帮助信息\r\n");
+  printf("========================================\r\n\r\n");
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    // 串口输出调试信息
-    // 格式：实际转速,目标转速,PID要求转速\n
-    // 注意：所有值都是编码器计数/10ms单位
-    char buffer[50];
-    int len = snprintf(buffer, sizeof(buffer), "%.2f,%.2f,%.2f\n",
-                       DRV8833_GetCurrentSpeed(),         // 实际转速（编码器计数/10ms）
-                       DRV8833_GetTargetRPM(),            // 目标转速（编码器计数/10ms）
-                       DRV8833_GetPIDAdjustedSpeed());    // PID要求转速（编码器计数/10ms）
-    HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 1000);
-    HAL_Delay(100);
+    // 处理串口命令
+    if (data_ready) {
+      ProcessSerialCommand(rx_buffer, rx_index);
+      rx_index = 0;
+      data_ready = 0;
+    }
     
-    // 测试不同速度
-        DRV8833_SetTargetSpeed(+50.0f);   // 前5秒：20%正转
+    // 实时状态输出（每500ms）
+    printf("\r\n【实时状态】");
+    if (control_mode == 0) {
+      printf("(独立控制模式)");
+    } else {
+      printf("(差速控制模式: 基础=%.1f%%, 差速=%.1f%%)", base_speed, diff_speed);
+    }
+    printf("\r\n");
+    
+    printf("左轮: 实际=%.2f RPM, 目标=%.1f%%, PWM=%.0f\r\n",
+           DRV8833_GetLeftRPM(), DRV8833_GetLeftTargetSpeed(), DRV8833_GetLeftPWMOutput());
+    printf("右轮: 实际=%.2f RPM, 目标=%.1f%%, PWM=%.0f\r\n",
+           DRV8833_GetRightRPM(), DRV8833_GetRightTargetSpeed(), DRV8833_GetRightPWMOutput());
+    printf("----------------------------------------\r\n");
+    
+    HAL_Delay(500);
 
     /* USER CODE END WHILE */
 
