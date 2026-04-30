@@ -128,14 +128,19 @@ int main(void)
   while (1)
   {
     // 串口输出调试信息
+    // 格式：实际转速,目标转速,PID要求转速\n
+    // 注意：所有值都是编码器计数/10ms单位
     char buffer[50];
     int len = snprintf(buffer, sizeof(buffer), "%.2f,%.2f,%.2f\n",
-                       DRV8833_GetCurrentRPM(),
-                       DRV8833_GetCurrentSpeed(),
-                       DRV8833_GetPWMOutput());
+                       DRV8833_GetCurrentSpeed(),         // 实际转速（编码器计数/10ms）
+                       DRV8833_GetTargetRPM(),            // 目标转速（编码器计数/10ms）
+                       DRV8833_GetPIDAdjustedSpeed());    // PID要求转速（编码器计数/10ms）
     HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, 1000);
     HAL_Delay(100);
-    DRV8833_SetTargetSpeed(+20.0f);
+    
+    // 测试不同速度
+        DRV8833_SetTargetSpeed(+50.0f);   // 前5秒：20%正转
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

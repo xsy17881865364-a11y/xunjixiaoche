@@ -18,9 +18,13 @@ void PID_init(PID *pid, float kp, float ki, float kd, float dt, float ki_limit)
 
     pid->ki_limit = ki_limit; // 积分限幅
 
+    pid->target = 0.0f;
     pid->LastError = 0;
     pid->PrevError = 0;
-    pid->out       = 0;
+    pid->integral = 0.0f;
+    pid->current = 0.0f;
+    pid->error = 0.0f;
+    pid->out   = 0.0f;
 }
 
 /*位置式PID
