@@ -27,9 +27,9 @@
 #define MAX_PWM         999
 
 /** PID控制参数 */
-#define PID_KP          0.8f    /**< 比例系数 */
-#define PID_KI          0.2f    /**< 积分系数 */
-#define PID_KD          0.0f    /**< 微分系数 */
+#define PID_KP          2.0f    /**< 比例系数（增大以加快响应） */
+#define PID_KI          0.5f    /**< 积分系数（增大以快速消除稳态误差） */
+#define PID_KD          0.1f    /**< 微分系数（添加以抑制超调） */
 #define PID_DT          0.01f   /**< 采样时间10ms */
 #define PID_KI_LIMIT    100.0f  /**< 积分限幅 */
 
@@ -38,7 +38,7 @@
 #define FILTER_SAMPLE_FREQ  100.0f
 
 /** 最大期望速度（编码器计数/10ms），对应100%速度 */
-#define MAX_TARGET_SPEED  42.0f
+#define MAX_TARGET_SPEED  35.0f  /**< 基于带载测试调整（原值42.0为空载值） */
 
 /** 最大百分比限制（绝对值） */
 #define MAX_PERCENT       100.0f
@@ -117,13 +117,18 @@ static inline void SetMotorPWMWithDirection(uint16_t pwm_value, int8_t direction
 /**
  * @brief 读取并滤波电机速度
  * @param encoder_tim 编码器定时器句柄
+ * @param filter 滤波器指针
+ * @param encoder_direction 编码器方向（1=正常，-1=反向）
  * @return 滤波后的速度值（编码器计数/10ms）
  */
-static float ReadMotorSpeed(TIM_HandleTypeDef* encoder_tim, PT1Filter_t* filter)
+static float ReadMotorSpeed(TIM_HandleTypeDef* encoder_tim, PT1Filter_t* filter, int8_t encoder_direction)
 {
     // 读取编码器计数值（有符号，支持正反转）
     int16_t raw_count = (int16_t)__HAL_TIM_GET_COUNTER(encoder_tim);
     float speed = (float)raw_count;
+    
+    // 应用编码器方向修正
+    speed *= encoder_direction;
 
     // 应用低通滤波
     speed = PT1Filter_Apply(filter, speed);
@@ -141,7 +146,7 @@ static float ReadMotorSpeed(TIM_HandleTypeDef* encoder_tim, PT1Filter_t* filter)
 static void MotorPIDControlLoop(MotorController* motor)
 {
     // 第1步：读取当前速度
-    float measured_speed = ReadMotorSpeed(motor->encoder_tim, &motor->filter);
+    float measured_speed = ReadMotorSpeed(motor->encoder_tim, &motor->filter, motor->encoder_direction);
     motor->current_speed = measured_speed;
     
     // 更新当前RPM值
@@ -194,11 +199,16 @@ void DRV8833_Init(void)
     // 启动编码器接口（两个编码器）
     HAL_TIM_Encoder_Start(ENCODER_TIM_LEFT, TIM_CHANNEL_ALL);
     HAL_TIM_Encoder_Start(ENCODER_TIM_RIGHT, TIM_CHANNEL_ALL);
+    
+    // 清零编码器计数器（避免初始值导致PID误判）
+    __HAL_TIM_SET_COUNTER(ENCODER_TIM_LEFT, 0);
+    __HAL_TIM_SET_COUNTER(ENCODER_TIM_RIGHT, 0);
 
     // 初始化左电机
     motor_left.encoder_tim = ENCODER_TIM_LEFT;
     motor_left.pwm_ch_in1 = PWM_CH_LEFT_IN1;
     motor_left.pwm_ch_in2 = PWM_CH_LEFT_IN2;
+    motor_left.encoder_direction = 1;  // 默认正向
     PT1Filter_InitWithFreq(&motor_left.filter, FILTER_CUTOFF_FREQ, FILTER_SAMPLE_FREQ);
     PID_init(&motor_left.pid, PID_KP, PID_KI, PID_KD, PID_DT, PID_KI_LIMIT);
     motor_left.pid.target = 0.0f;
@@ -212,6 +222,7 @@ void DRV8833_Init(void)
     motor_right.encoder_tim = ENCODER_TIM_RIGHT;
     motor_right.pwm_ch_in1 = PWM_CH_RIGHT_IN1;
     motor_right.pwm_ch_in2 = PWM_CH_RIGHT_IN2;
+    motor_right.encoder_direction = 1;  // 默认正向
     PT1Filter_InitWithFreq(&motor_right.filter, FILTER_CUTOFF_FREQ, FILTER_SAMPLE_FREQ);
     PID_init(&motor_right.pid, PID_KP, PID_KI, PID_KD, PID_DT, PID_KI_LIMIT);
     motor_right.pid.target = 0.0f;
@@ -232,6 +243,23 @@ void DRV8833_Init(void)
 void DRV8833_SetDecayMode(DecayMode mode)
 {
     currentDecayMode = mode;
+}
+
+/**
+ * @brief 设置编码器方向
+ */
+void DRV8833_SetEncoderDirection(MotorSelect motor, int8_t direction)
+{
+    // 参数检查：方向只能是1或-1
+    if (direction != 1 && direction != -1) {
+        return;  // 无效参数，不做任何操作
+    }
+    
+    if (motor == MOTOR_LEFT) {
+        motor_left.encoder_direction = direction;
+    } else if (motor == MOTOR_RIGHT) {
+        motor_right.encoder_direction = direction;
+    }
 }
 
 /**

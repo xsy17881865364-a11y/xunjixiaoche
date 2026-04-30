@@ -153,6 +153,63 @@ void ProcessSerialCommand(uint8_t *data, uint8_t len) {
       printf("[OK] 电机已停止\r\n");
       break;
       
+    case 'T':  // 变速测试
+    case 't':
+      printf("\r\n[开始变速测试]\r\n");
+      printf("将依次测试: 20%% -> 40%% -> 60%% -> 40%% -> 20%% -> 0%%\r\n");
+      printf("每个速度持续3秒\r\n\r\n");
+      
+      // 测试 20%
+      printf("[1/6] 设置速度: 20%%\r\n");
+      DRV8833_SetDifferential(20.0f, 0.0f);
+      for(int i = 0; i < 6; i++) {
+        printf("左轮: %.2f RPM, 右轮: %.2f RPM\r\n", DRV8833_GetLeftRPM(), DRV8833_GetRightRPM());
+        HAL_Delay(500);
+      }
+      
+      // 测试 40%
+      printf("[2/6] 设置速度: 40%%\r\n");
+      DRV8833_SetDifferential(40.0f, 0.0f);
+      for(int i = 0; i < 6; i++) {
+        printf("左轮: %.2f RPM, 右轮: %.2f RPM\r\n", DRV8833_GetLeftRPM(), DRV8833_GetRightRPM());
+        HAL_Delay(500);
+      }
+      
+      // 测试 60%
+      printf("[3/6] 设置速度: 60%%\r\n");
+      DRV8833_SetDifferential(60.0f, 0.0f);
+      for(int i = 0; i < 6; i++) {
+        printf("左轮: %.2f RPM, 右轮: %.2f RPM\r\n", DRV8833_GetLeftRPM(), DRV8833_GetRightRPM());
+        HAL_Delay(500);
+      }
+      
+      // 测试 40%
+      printf("[4/6] 设置速度: 40%%\r\n");
+      DRV8833_SetDifferential(40.0f, 0.0f);
+      for(int i = 0; i < 6; i++) {
+        printf("左轮: %.2f RPM, 右轮: %.2f RPM\r\n", DRV8833_GetLeftRPM(), DRV8833_GetRightRPM());
+        HAL_Delay(500);
+      }
+      
+      // 测试 20%
+      printf("[5/6] 设置速度: 20%%\r\n");
+      DRV8833_SetDifferential(20.0f, 0.0f);
+      for(int i = 0; i < 6; i++) {
+        printf("左轮: %.2f RPM, 右轮: %.2f RPM\r\n", DRV8833_GetLeftRPM(), DRV8833_GetRightRPM());
+        HAL_Delay(500);
+      }
+      
+      // 停止
+      printf("[6/6] 停止\r\n");
+      DRV8833_SetDifferential(0.0f, 0.0f);
+      for(int i = 0; i < 6; i++) {
+        printf("左轮: %.2f RPM, 右轮: %.2f RPM\r\n", DRV8833_GetLeftRPM(), DRV8833_GetRightRPM());
+        HAL_Delay(500);
+      }
+      
+      printf("\r\n[变速测试完成]\r\n\r\n");
+      break;
+      
     case 'H':  // 帮助信息
     case 'h':
       printf("\r\n========== 命令帮助 ==========\r\n");
@@ -160,6 +217,7 @@ void ProcessSerialCommand(uint8_t *data, uint8_t len) {
       printf("R<value>  - 设置右轮速度 (例: R50, R-30)\r\n");
       printf("B<value>  - 设置基础速度 (例: B50)\r\n");
       printf("D<value>  - 设置差速 (例: D20, D-20)\r\n");
+      printf("T         - 变速测试 (20%%->40%%->60%%->40%%->20%%->0%%)\r\n");
       printf("S         - 停止所有电机\r\n");
       printf("H         - 显示帮助信息\r\n");
       printf("==============================\r\n\r\n");
@@ -210,10 +268,18 @@ int main(void)
   MX_TIM1_Init();
   MX_TIM3_Init();
   MX_TIM4_Init();
-
+  MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
   // 初始化DRV8833（内部包含PID、滤波器、编码器等初始化）
   DRV8833_Init();
+  
+  // 设置编码器方向（根据实际安装调整）
+  // DRV8833_SetEncoderDirection(MOTOR_LEFT, -1);   // 左轮编码器反向（如需要）
+  DRV8833_SetEncoderDirection(MOTOR_RIGHT, -1);  // 右轮编码器反向
+  
+  printf("\r\n========================================\r\n");
+  printf("编码器方向设置完成\r\n");
+  printf("========================================\r\n\r\n");
 
   // 启动定时器中断（PID控制循环）
   HAL_TIM_Base_Start_IT(&htim3);
