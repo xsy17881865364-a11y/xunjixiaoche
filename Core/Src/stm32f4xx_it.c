@@ -23,6 +23,11 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "jy61p.h"
+#include "calibrate.h"
+#include "ir_track.h"
+#include "error_calc.h"
+#include "steering.h"
+#include "drv8833.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -208,7 +213,24 @@ void SysTick_Handler(void)
 void TIM3_IRQHandler(void)
 {
   /* USER CODE BEGIN TIM3_IRQn 0 */
-
+  // 1. 校准状态机
+  Calib_Tick10ms(IR_Data_Anglo);
+  
+  // 2. 误差计算与转向控制
+  if (g_calib_done == 1)
+  {
+    // 校准完成，计算误差并转向控制
+    g_error = Error_Get(IR_Data_Anglo);
+    Steering_Control(g_error);
+  }
+  else
+  {
+    // 未校准，误差清零，不转向
+    g_error = 0.0f;
+  }
+  
+  // 3. 电机速度闭环（每10ms必须调用，不论是否校准）
+  DRV8833_PID_ControlLoop();
   /* USER CODE END TIM3_IRQn 0 */
   HAL_TIM_IRQHandler(&htim3);
   /* USER CODE BEGIN TIM3_IRQn 1 */
