@@ -1,7 +1,7 @@
 /**
   ******************************************************************************
   * @file    calibrate.c
-  * @brief   按钮长短按识别、LED状态机、校准采样模块实现
+  * @brief   按钮控制、LED状态机、启动倒计时模块实现
   ******************************************************************************
   */
 
@@ -9,25 +9,19 @@
 #include "main.h"
 #include <stdio.h>
 
-/* ==================== 全局校准结果 ==================== */
+/* ==================== 全局启动标志 ==================== */
 
-// 白底校准值（各通道最小值）
-uint16_t g_white_min[IR_SENSOR_COUNT];
-// 黑线校准值（各通道最大值）
-uint16_t g_black_max[IR_SENSOR_COUNT];
-// 校准完成标志：1 = 已校准完成，0 = 未校准
-uint8_t  g_calib_done = 0;
+// 启动就绪标志：1 = 倒计时结束，小车可以开始巡线，0 = 未就绪
+uint8_t  g_ready = 0;
 
 /* ==================== 校准状态机静态变量 ==================== */
 
 static CalibState_TypeDef state = STATE_IDLE;
-static uint16_t press_cnt = 0;          // 当前连续按下的周期数
-static uint16_t sample_timer = 0;       // 采样倒计时
-static uint16_t blink_timer = 0;        // 闪烁计时器
-static uint16_t sample_min[IR_SENSOR_COUNT];  // 白底采样期记录最小值
-static uint16_t sample_max[IR_SENSOR_COUNT];  // 黑线采样期记录最大值
-static uint8_t  last_button = 0;        // 上一周期按钮电平
-static uint8_t  long_press_done = 0;    // 本次长按是否已触发
+static uint16_t pre_start_timer = 0;   // 倒计时计数器
+static uint16_t blink_timer = 0;       // 闪烁计时器
+static uint8_t  last_button = 0;       // 上一周期按钮电平
+static uint16_t press_cnt = 0;         // 按钮持续按下的周期数（用于长按计时）
+static uint8_t  long_press_done = 0;   // 本次长按是否已触发（防止重复触发）
 
 
 /* ==================== 按钮接口函数实现 ==================== */
@@ -80,21 +74,10 @@ void LED_Toggle(void)
 void Calib_Init(void)
 {
     state = STATE_IDLE;
-    press_cnt = 0;
-    sample_timer = 0;
+    pre_start_timer = 0;
     blink_timer = 0;
     last_button = 0;
-    long_press_done = 0;
-    
-    // 初始化校准值
-    for (uint8_t i = 0; i < IR_SENSOR_COUNT; i++)
-    {
-        sample_min[i] = 0;
-        sample_max[i] = 0;
-        g_white_min[i] = 0;
-        g_black_max[i] = 0;
-    }
-    g_calib_done = 0;
+    g_ready = 0;
     
     // LED初始熄灭
     LED_Off();
@@ -102,10 +85,9 @@ void Calib_Init(void)
 
 /**
  * @brief 校准模块周期处理（每10ms调用一次）
- * @param adc 8路红外原始ADC值数组
- * @note 在TIM3中断中调用，处理按钮检测、LED控制、校准逻辑
+ * @note 在TIM3中断中调用，处理按钮检测、LED控制、倒计时逻辑
  */
-void Calib_Tick10ms(uint16_t adc[8])
+void Calib_Tick10ms(void)
 {
     // ========== 1. 读取按钮当前电平 ==========
     uint8_t cur = Button_Read();
@@ -124,156 +106,63 @@ void Calib_Tick10ms(uint16_t adc[8])
     }
     
     // 如果 press_cnt >= LONG_PRESS_CNT 且 long_press_done == 0：
-    // long_press_done = 1
-    // 如果当前不是 STATE_IDLE → 放弃校准，回 STATE_IDLE，LED 灭
-    // 如果当前是 STATE_IDLE → 进入 STATE_WAIT_WHITE，blink_timer = 0
+    // 触发长按事件
     if (press_cnt >= LONG_PRESS_CNT && long_press_done == 0)
     {
-        long_press_done = 1;
-        
-        if (state != STATE_IDLE)
+        if (state == STATE_RUNNING)
         {
-            // 放弃校准，回 STATE_IDLE，LED 灭
-            printf("[Calib] 长按取消校准 -> STATE_IDLE\r\n");
+            // 运行状态下长按，停止运行
+            long_press_done = 1;
+            printf("[Calib] 长按停止 -> STATE_IDLE\r\n");
             state = STATE_IDLE;
             LED_Off();
+            g_ready = 0;
         }
-        else
-        {
-            // 进入校准状态
-            printf("[Calib] 长按进入校准 -> STATE_WAIT_WHITE\r\n");
-            state = STATE_WAIT_WHITE;
-            blink_timer = 0;
-        }
+        // 其他状态忽略长按
     }
     
-    // ========== 3. 短按检测 ==========
-    // 如果 cur == 1 && last_button == 0：记录短按事件为 short_press = 1
-    // （即上升沿触发，在10ms周期天然消抖）
-    uint8_t short_press = 0;
+    // ========== 3. 检测按钮按下（上升沿，短按） ==========
+    // 如果 cur == 1 且 last_button == 0，即上升沿触发
     if (cur == 1 && last_button == 0)
     {
-        short_press = 1;
-    }
-    
-    // 如果 short_press == 1：
-    // 在 STATE_WAIT_WHITE → 进入 STATE_SAMPLING_WHITE，LED 常亮，sample_timer = SAMPLE_DURATION，初始化 sample_min[8] 为 4095
-    // 在 STATE_WAIT_BLACK → 进入 STATE_SAMPLING_BLACK，LED 常亮，sample_timer = SAMPLE_DURATION，初始化 sample_max[8] 为 0
-    if (short_press == 1)
-    {
-        if (state == STATE_WAIT_WHITE)
+        if (state == STATE_IDLE)
         {
-            // 进入采样白底状态
-            printf("[Calib] 短按开始采白底 -> STATE_SAMPLING_WHITE\r\n");
-            state = STATE_SAMPLING_WHITE;
-            LED_On();  // LED 常亮
-            sample_timer = SAMPLE_DURATION;
-            // 初始化 sample_min[8] 为 4095（ADC最大值）
-            for (uint8_t i = 0; i < IR_SENSOR_COUNT; i++)
-            {
-                sample_min[i] = 4095;
-            }
-        }
-        else if (state == STATE_WAIT_BLACK)
-        {
-            // 进入采样黑线状态
-            printf("[Calib] 短按开始采黑线 -> STATE_SAMPLING_BLACK\r\n");
-            state = STATE_SAMPLING_BLACK;
-            LED_On();  // LED 常亮
-            sample_timer = SAMPLE_DURATION;
-            // 初始化 sample_max[8] 为 0
-            for (uint8_t i = 0; i < IR_SENSOR_COUNT; i++)
-            {
-                sample_max[i] = 0;
-            }
-        }
-    }
-    
-    // ========== 4. 采样进行中 ==========
-    // STATE_SAMPLING_WHITE 或 STATE_SAMPLING_BLACK
-    if (state == STATE_SAMPLING_WHITE)
-    {
-        // 每周期用传入的 adc[8] 更新 sample_min（取 min）
-        for (uint8_t i = 0; i < IR_SENSOR_COUNT; i++)
-        {
-            if (adc[i] < sample_min[i])
-            {
-                sample_min[i] = adc[i];
-            }
-        }
-        
-        // sample_timer--
-        sample_timer--;
-        
-        // 当 sample_timer == 0：
-        // 把 sample_min[8] 写入全局 g_white_min[8]，进入 STATE_WAIT_BLACK
-        if (sample_timer == 0)
-        {
-            // 采样完成，写入全局结果
-            for (uint8_t i = 0; i < IR_SENSOR_COUNT; i++)
-            {
-                g_white_min[i] = sample_min[i];
-            }
-            // 进入等待黑线采样状态
-            printf("[Calib] 白底采样完成 -> STATE_WAIT_BLACK\r\n");
-            printf("  g_white_min: %d,%d,%d,%d,%d,%d,%d,%d\r\n",
-                   g_white_min[0], g_white_min[1], g_white_min[2], g_white_min[3],
-                   g_white_min[4], g_white_min[5], g_white_min[6], g_white_min[7]);
-            state = STATE_WAIT_BLACK;
+            // 从空闲进入预启动状态
+            printf("[Calib] 按钮按下 -> STATE_PRE_START (倒计时2秒)\r\n");
+            state = STATE_PRE_START;
+            pre_start_timer = PRE_START_TIME;
             blink_timer = 0;
         }
-    }
-    else if (state == STATE_SAMPLING_BLACK)
-    {
-        // 每周期用传入的 adc[8] 更新 sample_max（取 max）
-        for (uint8_t i = 0; i < IR_SENSOR_COUNT; i++)
-        {
-            if (adc[i] > sample_max[i])
-            {
-                sample_max[i] = adc[i];
-            }
-        }
-        
-        // sample_timer--
-        sample_timer--;
-        
-        // 当 sample_timer == 0：
-        // 把 sample_max[8] 写入全局 g_black_max[8]，进入 STATE_IDLE，LED 灭
-        if (sample_timer == 0)
-        {
-            // 采样完成，写入全局结果
-            for (uint8_t i = 0; i < IR_SENSOR_COUNT; i++)
-            {
-                g_black_max[i] = sample_max[i];
-            }
-            // 校准完成，返回空闲状态
-            g_calib_done = 1;
-            printf("[Calib] 黑线采样完成 -> STATE_IDLE (校准完成!)\r\n");
-            printf("  g_black_max: %d,%d,%d,%d,%d,%d,%d,%d\r\n",
-                   g_black_max[0], g_black_max[1], g_black_max[2], g_black_max[3],
-                   g_black_max[4], g_black_max[5], g_black_max[6], g_black_max[7]);
-            printf("  g_white_min: %d,%d,%d,%d,%d,%d,%d,%d\r\n",
-                   g_white_min[0], g_white_min[1], g_white_min[2], g_white_min[3],
-                   g_white_min[4], g_white_min[5], g_white_min[6], g_white_min[7]);
-            state = STATE_IDLE;
-            LED_Off();
-        }
+        // STATE_RUNNING 下短按无反应（避免误触）
     }
     
-    // ========== 5. LED 闪烁逻辑 ==========
-    // 在 STATE_WAIT_WHITE 和 STATE_WAIT_BLACK
-    if (state == STATE_WAIT_WHITE || state == STATE_WAIT_BLACK)
+    // ========== 4. STATE_PRE_START 状态处理 ==========
+    if (state == STATE_PRE_START)
     {
-        // blink_timer++
-        blink_timer++;
+        // 倒计时递减
+        pre_start_timer--;
         
-        // 当 blink_timer >= BLINK_PERIOD：blink_timer = 0，LED_Toggle()
+        // LED闪烁：blink_timer++，当 blink_timer >= BLINK_PERIOD 时翻转LED并归零
+        blink_timer++;
         if (blink_timer >= BLINK_PERIOD)
         {
             blink_timer = 0;
             LED_Toggle();
         }
+        
+        // 当 pre_start_timer == 0：进入 STATE_RUNNING
+        if (pre_start_timer == 0)
+        {
+            printf("[Calib] 倒计时结束 -> STATE_RUNNING (开始巡线)\r\n");
+            state = STATE_RUNNING;
+            LED_On();  // LED常亮
+            g_ready = 1;
+        }
     }
+    
+    // ========== 5. STATE_RUNNING 状态处理 ==========
+    // LED保持常亮，不做其他处理
+    // 长按按钮时由步骤2处理回到IDLE
     
     // ========== 6. 保存 last_button = cur ==========
     last_button = cur;
@@ -286,37 +175,4 @@ void Calib_Tick10ms(uint16_t adc[8])
 CalibState_TypeDef Calib_GetState(void)
 {
     return state;
-}
-
-/**
- * @brief 获取白底校准值
- * @param index 传感器索引(0-7)
- * @return 白底ADC值
- */
-uint16_t Calib_GetWhiteValue(uint8_t index)
-{
-    if (index < IR_SENSOR_COUNT)
-        return g_white_min[index];
-    return 0;
-}
-
-/**
- * @brief 获取黑线校准值
- * @param index 传感器索引(0-7)
- * @return 黑线ADC值
- */
-uint16_t Calib_GetBlackValue(uint8_t index)
-{
-    if (index < IR_SENSOR_COUNT)
-        return g_black_max[index];
-    return 0;
-}
-
-/**
- * @brief 检查校准是否完成
- * @return 1=校准完成，0=未完成
- */
-uint8_t Calib_IsComplete(void)
-{
-    return g_calib_done;
 }

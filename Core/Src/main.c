@@ -29,7 +29,7 @@
 #include <stdio.h>
 #include "ir_track.h"
 #include "calibrate.h"
-#include "error_calc.h"
+#include "error_pid.h"
 #include "steering.h"
 #include "drv8833.h"
 
@@ -139,19 +139,14 @@ int main(void)
   printf("USART1 用于调试输出 (PA9=TX, PA10=RX)\r\n");
   printf("========================================\r\n\r\n");
   
-  // 等待红外模块正常启动
-  HAL_Delay(1000);
-  
-  // 发送控制命令：不校准，只接收模拟型数据
-  IR_Track_SendControl(0, 1, 0);
-  printf("已发送启动命令: $0,1,0# (仅模拟量)\r\n\r\n");
-  
+  // 发送数字量命令
+  IR_Track_SendControl(0, 0, 1);
+  printf("已发送启动命令: $0,0,1# (仅数字量)\r\n");
   printf("========================================\r\n");
-  printf("校准模块就绪\r\n");
+  printf("启动模块就绪\r\n");
   printf("操作说明:\r\n");
-  printf("  长按1秒 -> 进入校准\r\n");
-  printf("  短按     -> 确认采样\r\n");
-  printf("  长按     -> 取消校准\r\n");
+  printf("  按一下按钮 -> 倒计时2秒启动\r\n");
+  printf("  运行中再按 -> 停止运行\r\n");
   printf("========================================\r\n\r\n");
   /* USER CODE END 2 */
 
@@ -159,7 +154,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    // 检查是否收到新数据包（仅处理，不打印）
+    // 检查是否收到新数据包（仅处理数字量）
     if (g_new_package_flag == 1) {
       g_new_package_flag = 0;
       
@@ -167,21 +162,17 @@ int main(void)
       if (g_Dmode_Data == 1) {
         IR_Track_DealDigitalData();
       }
-      
-      // 处理模拟型数据
-      if (g_Amode_Data == 1) {
-        IR_Track_DealAnalogData();
-      }
     }
     
-    // 调试输出：校准完成后打印控制信息
-    if (g_calib_done)
+    // 调试输出：启动就绪后打印控制信息
+    if (g_ready)
     {
-      printf("Err=%.2f Turn=%.1f L_Tgt=%.1f R_Tgt=%.1f L_Spd=%.1f R_Spd=%.1f\r\n",
+      printf("IR: %d%d%d%d%d%d%d%d Err=%.2f Turn=%.1f L=%.1f R=%.1f\r\n",
+             IR_Data_number[0], IR_Data_number[1], IR_Data_number[2], IR_Data_number[3],
+             IR_Data_number[4], IR_Data_number[5], IR_Data_number[6], IR_Data_number[7],
              g_error, g_turn,
-             DRV8833_GetLeftTargetSpeed(), DRV8833_GetRightTargetSpeed(),
-             DRV8833_GetLeftSpeed(), DRV8833_GetRightSpeed());
-      HAL_Delay(500);  // 每500ms打印一次
+             DRV8833_GetLeftTargetSpeed(), DRV8833_GetRightTargetSpeed());
+      HAL_Delay(200);  // 每200ms打印一次
     }
 
     /* USER CODE END WHILE */

@@ -45,8 +45,8 @@ add_executable(${CMAKE_PROJECT_NAME}
         Core/Inc/dianjiPID.h
         Core/Src/ir_track.c
         Core/Src/calibrate.c
-        Core/Src/error_calc.c
         Core/Src/steering.c
+        Core/Src/error_pid.c
 )
 
 # Add STM32CubeMX generated sources

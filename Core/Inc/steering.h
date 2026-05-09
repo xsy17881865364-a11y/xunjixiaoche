@@ -26,8 +26,8 @@
 
 #define STEER_KP       2.0f     // 线性比例系数
 #define STEER_KPP      0.3f     // 平方项系数（大弯增益）
-#define STEER_DEAD     0.15f    // 死区阈值
-#define STEER_BASE     30.0f    // 基础速度百分比（40%）
+#define STEER_DEAD     0.6f     // 死区阈值（数字量误差跳变大，死区放宽）
+#define STEER_BASE     30.0f    // 基础速度百分比（30%）
 #define STEER_MAX_DIFF 40.0f    // 最大差速百分比
 
 /* ==================== 全局变量声明 ==================== */
