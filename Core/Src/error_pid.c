@@ -12,6 +12,9 @@
 // 当前偏差，约 -3.5 ~ +3.5
 float g_error = 0.0f;
 
+// 丢线标志：1=当前丢线，0=正常
+uint8_t g_lost = 0;
+
 /* ==================== 内部变量 ==================== */
 
 // 上次有效偏差值（丢线时使用）
@@ -19,7 +22,7 @@ static float last_error = 0.0f;
 
 // 传感器物理坐标（等间距排列，相对坐标）
 // 8个传感器位置：-3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5
-static const float sensor_pos[8] = {-3.5f, -2.5f, -1.5f, -0.5f, 0.5f, 1.5f, 2.5f, 3.5f};
+static const float sensor_pos[8] = {-4.7f, -3.5f, -1.5f, -0.5f, 0.5f, 1.5f, 3.5f, 4.7f};
 
 /* ==================== 接口函数实现 ==================== */
 
@@ -46,6 +49,9 @@ float Error_Get_Digital(uint8_t digital[8])
     // 判断是否检测到黑线
     if (sum > 0.0f)
     {
+        // 有线，清除丢线标志
+        g_lost = 0;
+        
         // 有效检测，计算质心位置
         float error = weighted / sum;
         
@@ -56,7 +62,10 @@ float Error_Get_Digital(uint8_t digital[8])
     }
     else
     {
-        // 丢线，返回上次有效值
+        // 丢线，置位标志
+        g_lost = 1;
+        
+        // 返回上次有效值
         // 如果从未有过有效值，last_error 初始为 0.0f
         return last_error;
     }

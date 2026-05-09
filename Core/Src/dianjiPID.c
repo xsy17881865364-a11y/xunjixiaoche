@@ -29,9 +29,7 @@ void PID_init(PID *pid, float kp, float ki, float kd, float dt, float ki_limit)
 
 /*位置式PID
 PID:PID对象
-current_value:当前值
-*/
-/*位置式PID
+current_value:当前/*位置式PID
 PID:PID对象
 current_value:当前值
 */
