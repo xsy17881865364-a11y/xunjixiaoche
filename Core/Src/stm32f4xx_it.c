@@ -27,6 +27,7 @@
 #include "gray_sensor.h"
 #include "steering.h"
 #include "drv8833.h"
+#include <stdio.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -216,21 +217,52 @@ void TIM3_IRQHandler(void)
   
   Calib_Tick10ms();
 
+  // 丢线计时和自动停车相关静态变量
+  static uint8_t  lost_counter = 0;       // 丢线计时器（单位：10ms）
+  static uint8_t  auto_stopped = 0;       // 自动停车标志：1=已自动停车，0=正常
+  #define LOST_TIMEOUT  20                // 丢线超时阈值：40次 × 10ms = 0.4秒
+
   if (g_ready)
   {
-    // 判断是否收到新数据帧
+    // 有新的传感器数据帧时，更新偏移量和数字量
     if (g_gray_ready == 1)
     {
       g_gray_ready = 0;
-      
-      // 丢线处理：静态变量记录上次转向方向
+    }
+    
+    // ========== 全黑停车判断 ==========
+    // 0=白，1=黑。0xFF = 所有探头都在黑线上（全黑）
+    if (g_digital == 0xFF)
+    {
+      lost_counter++;
+      if (lost_counter >= LOST_TIMEOUT && auto_stopped == 0)
+      {
+        // 连续全黑超过0.4秒，自动停车
+        auto_stopped = 1;
+        g_error = 0.0f;
+        g_turn = 0.0f;
+        DRV8833_SetLeftSpeed(0.0f);
+        DRV8833_SetRightSpeed(0.0f);
+        printf("[AutoStop] All black for 0.4s, stopping\r\n");
+      }
+    }
+    else
+    {
+      // 不全黑，清零计时器和停车标志
+      lost_counter = 0;
+      auto_stopped = 0;
+    }
+    
+    // 如果未自动停车，正常执行巡线控制
+    if (auto_stopped == 0)
+    {
       static int8_t turn_direction = 0;
       
-      // 从数字量判断是否丢线（所有位为0表示丢线）
+      // 有线：不全白（至少一个探头看到黑线）
       if (g_digital != 0x00)
       {
-        // 有线：偏航量归一化为 g_error
-        g_error = (float)g_offset * 0.04268f;   // 35.0/820
+        // 有线：偏航量归一化
+        g_error = (float)g_offset * 0.04268f;
         Steering_Control(g_error);
         
         // 记录转向方向
@@ -239,21 +271,29 @@ void TIM3_IRQHandler(void)
       }
       else
       {
-        // 丢线：用固定差速强制转向
-        float force_turn = 35.0f * (float)turn_direction;
+        // 全白，丢线：固定差速强制转向
+        float force_turn = 30.0f * (float)turn_direction;
         if (force_turn > 50.0f) force_turn = 50.0f;
         if (force_turn < -50.0f) force_turn = -50.0f;
         g_turn = force_turn;
         DRV8833_SetDifferential(STEER_BASE, force_turn);
       }
     }
+    else
+    {
+      // 自动停车状态：保持电机停止，持续检查是否重新检测到线
+      // （黑线恢复时已在上面清零 lost_counter 和 auto_stopped）
+    }
   }
   else
   {
+    // 未就绪，停止电机
     g_error = 0.0f;
     g_turn = 0.0f;
     DRV8833_SetLeftSpeed(0.0f);
     DRV8833_SetRightSpeed(0.0f);
+    lost_counter = 0;
+    auto_stopped = 0;
   }
   
   DRV8833_PID_ControlLoop();
