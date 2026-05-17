@@ -24,8 +24,7 @@
 /* USER CODE BEGIN Includes */
 #include "jy61p.h"
 #include "calibrate.h"
-#include "ir_track.h"
-#include "error_pid.h"
+#include "gray_sensor.h"
 #include "steering.h"
 #include "drv8833.h"
 /* USER CODE END Includes */
@@ -213,29 +212,52 @@ void SysTick_Handler(void)
 void TIM3_IRQHandler(void)
 {
   /* USER CODE BEGIN TIM3_IRQn 0 */
-  // 1. 启动状态机
-  Calib_Tick10ms();
+  HAL_TIM_IRQHandler(&htim3);
   
-  // 2. 误差计算与转向控制
+  Calib_Tick10ms();
+
   if (g_ready)
   {
-    // 启动就绪，使用数字量计算误差并转向控制
-    g_error = Error_Get_Digital(IR_Data_number);
-    Steering_Control(g_error);
+    // 判断是否收到新数据帧
+    if (g_gray_ready == 1)
+    {
+      g_gray_ready = 0;
+      
+      // 丢线处理：静态变量记录上次转向方向
+      static int8_t turn_direction = 0;
+      
+      // 从数字量判断是否丢线（所有位为0表示丢线）
+      if (g_digital != 0x00)
+      {
+        // 有线：偏航量归一化为 g_error
+        g_error = (float)g_offset * 0.004268f;
+        Steering_Control(g_error);
+        
+        // 记录转向方向
+        if (g_turn > 1.0f) turn_direction = +1;
+        else if (g_turn < -1.0f) turn_direction = -1;
+      }
+      else
+      {
+        // 丢线：用固定差速强制转向
+        float force_turn = 35.0f * (float)turn_direction;
+        if (force_turn > 50.0f) force_turn = 50.0f;
+        if (force_turn < -50.0f) force_turn = -50.0f;
+        g_turn = force_turn;
+        DRV8833_SetDifferential(STEER_BASE, force_turn);
+      }
+    }
   }
   else
   {
-    // 未就绪，停止电机（设置目标速度为0）
     g_error = 0.0f;
     g_turn = 0.0f;
     DRV8833_SetLeftSpeed(0.0f);
     DRV8833_SetRightSpeed(0.0f);
   }
   
-  // 3. 电机速度闭环（每10ms必须调用，不论是否就绪）
   DRV8833_PID_ControlLoop();
   /* USER CODE END TIM3_IRQn 0 */
-  HAL_TIM_IRQHandler(&htim3);
   /* USER CODE BEGIN TIM3_IRQn 1 */
 
   /* USER CODE END TIM3_IRQn 1 */
@@ -284,19 +306,7 @@ void USART3_IRQHandler(void)
 }
 
 /* USER CODE BEGIN 1 */
-/*static uint8_t rx_byte;
-void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
-{
-  if (huart->Instance == USART2)
-  {
-    jy61p_ReceiveData(rx_byte);
-    HAL_UART_Receive_IT(huart, &rx_byte, 1);
-  }
-  else if (huart->Instance == USART1)
-  {
-    HAL_UART_Receive_IT(huart, &rx_byte, 1);
-  }
-}
-
+// JY61P陀螺仪串口接收缓冲区（USART2）
+uint8_t jy61p_rx_byte = 0;
 
 /* USER CODE END 1 */

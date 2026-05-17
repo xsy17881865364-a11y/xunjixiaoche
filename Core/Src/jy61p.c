@@ -4,6 +4,7 @@ static uint8_t RxBuffer[11];/*接收数据数组*/
 static volatile uint8_t RxState = 0;/*接收状态标志位*/
 static uint8_t RxIndex = 0;/*接受数组索引*/
 float Roll,Pitch,Yaw;/*角度信息，如果只需要整数可以改为整数类型*/
+float gyro_z = 0.0f;  // Z轴角速度，单位：°/s
 
 
 /**
@@ -33,6 +34,12 @@ void jy61p_ReceiveData(uint8_t RxData)
 			RxState = 2;
 			RxIndex = 2; //进入下一状态
 		}
+		else if (RxData == 0x52)	/*角速度包*/
+		{
+			RxBuffer[RxIndex] = RxData;
+			RxState = 3;  // 新状态：接收角速度数据
+			RxIndex = 2;
+		}
 		else
 		{
 			RxState = 0;
@@ -40,7 +47,7 @@ void jy61p_ReceiveData(uint8_t RxData)
 		}
 	}
 	
-	else if (RxState == 2)	//接收数据
+	else if (RxState == 2)	//接收角度数据
 	{
 		RxBuffer[RxIndex++] = RxData;
 		if(RxIndex == 11)	//接收完成
@@ -55,6 +62,25 @@ void jy61p_ReceiveData(uint8_t RxData)
 				Roll = ((int16_t) ((uint16_t) RxBuffer[3] << 8 | (uint16_t) RxBuffer[2])) / 32768.0f * 180.0f;
 				Pitch = ((int16_t) ((uint16_t) RxBuffer[5] << 8 | (uint16_t) RxBuffer[4])) / 32768.0f * 180.0f;
 				Yaw = ((int16_t) ((uint16_t) RxBuffer[7] << 8 | (uint16_t) RxBuffer[6])) / 32768.0f * 180.0f;
+			}
+			RxState = 0;
+			RxIndex = 0; //读取完成，回到最初状态，等待包头
+		}
+	}
+	
+	else if (RxState == 3)	//接收角速度数据
+	{
+		RxBuffer[RxIndex++] = RxData;
+		if(RxIndex == 11)	//接收完成
+		{
+			for(i=0;i<10;i++)
+			{
+				sum = sum + RxBuffer[i]; //计算校验和
+			}
+			if(sum == RxBuffer[10])		//校验成功
+			{
+				/*解析Z轴角速度，量程±2000°/s*/
+				gyro_z = ((int16_t) ((uint16_t) RxBuffer[7] << 8 | (uint16_t) RxBuffer[6])) / 32768.0f * 2000.0f;
 			}
 			RxState = 0;
 			RxIndex = 0; //读取完成，回到最初状态，等待包头

@@ -24,12 +24,13 @@
 
 /* ==================== 可调参数 ==================== */
 
-#define STEER_KP       2.0f     // 线性比例系数
-#define STEER_KPP      0.7f     // 平方项系数（大弯增益）
-#define STEER_KD       0.05f    // 微分项系数
-#define STEER_DEAD     0.2f     // 死区阈值
-#define STEER_BASE     40.0f    // 基础速度百分比
+#define STEER_KP       0.25f     // 线性比例系数
+#define STEER_KPP      0.0f     // 平方项系数（大弯增益）
+#define STEER_KD       0.0f     // 微分项系数
+#define STEER_DEAD     0.4f    // 死区阈值
+#define STEER_BASE     30.0f    // 基础速度百分比
 #define STEER_MAX_DIFF 50.0f    // 最大差速百分比
+#define STEER_KDAMP    0.15f    // 陀螺仪阻尼系数，抑制过冲和摆动
 
 /* ==================== 全局变量声明 ==================== */
 

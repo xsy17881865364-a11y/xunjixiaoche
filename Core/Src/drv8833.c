@@ -27,9 +27,9 @@
 #define MAX_PWM         999
 
 /** PID控制参数 */
-#define PID_KP          2.0f    /**< 比例系数（增大以加快响应） */
-#define PID_KI          0.5f    /**< 积分系数（增大以快速消除稳态误差） */
-#define PID_KD          0.1f    /**< 微分系数（添加以抑制超调） */
+#define PID_KP          0.5f    /**< 比例系数（安全值） */
+#define PID_KI          0.1f    /**< 积分系数（安全值） */
+#define PID_KD          0.0f    /**< 微分系数（先关闭） */
 #define PID_DT          0.01f   /**< 采样时间10ms */
 #define PID_KI_LIMIT    100.0f  /**< 积分限幅 */
 
@@ -208,7 +208,7 @@ void DRV8833_Init(void)
     motor_left.encoder_tim = ENCODER_TIM_LEFT;
     motor_left.pwm_ch_in1 = PWM_CH_LEFT_IN1;
     motor_left.pwm_ch_in2 = PWM_CH_LEFT_IN2;
-    motor_left.encoder_direction = 1;  // 默认正向
+    motor_left.encoder_direction = 1;   // 正向（根据开环测试修正）
     PT1Filter_InitWithFreq(&motor_left.filter, FILTER_CUTOFF_FREQ, FILTER_SAMPLE_FREQ);
     PID_init(&motor_left.pid, PID_KP, PID_KI, PID_KD, PID_DT, PID_KI_LIMIT);
     motor_left.pid.target = 0.0f;
@@ -222,7 +222,7 @@ void DRV8833_Init(void)
     motor_right.encoder_tim = ENCODER_TIM_RIGHT;
     motor_right.pwm_ch_in1 = PWM_CH_RIGHT_IN1;
     motor_right.pwm_ch_in2 = PWM_CH_RIGHT_IN2;
-    motor_right.encoder_direction = 1;  // 默认正向
+    motor_right.encoder_direction = 1;  // 正向（根据开环测试修正）
     PT1Filter_InitWithFreq(&motor_right.filter, FILTER_CUTOFF_FREQ, FILTER_SAMPLE_FREQ);
     PID_init(&motor_right.pid, PID_KP, PID_KI, PID_KD, PID_DT, PID_KI_LIMIT);
     motor_right.pid.target = 0.0f;

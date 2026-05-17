@@ -6,5 +6,6 @@
 void jy61p_ReceiveData(uint8_t RxData);
 
 extern float Roll,Pitch,Yaw;
+extern float gyro_z;  // Z轴角速度，单位：°/s
 
 #endif

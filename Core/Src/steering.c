@@ -7,7 +7,7 @@
 
 #include "steering.h"
 #include "drv8833.h"
-#include "error_pid.h"
+#include "jy61p.h"
 #include <math.h>
 
 /* ==================== 全局变量定义 ==================== */
@@ -36,52 +36,43 @@ void Steering_Init(void)
  * @note 内部调用 DRV8833_SetDifferential 设置差速
  * 
  * 算法说明：
- * - 在线时：弱低通滤波（新数据权重0.6），平滑离散误差值
- * - 丢线时：直接使用原始误差，不滤波，快速响应
- * - 死区处理：|error_processed| < STEER_DEAD 时，turn = 0
- * - P + 平方P：turn = KP*error_processed + KPP*error_processed*|error_processed|
- * - D项：KD * d(error_processed)/dt
+ * - 无滤波，直接使用原始误差，响应最快
+ * - 死区处理：|error| < STEER_DEAD 时，turn = 0
+ * - P + 平方P：turn = KP*error + KPP*error*|error|
+ * - D项：KD * d(error)/dt
  * - 平方项用于大弯时增加增益
  * - 限幅到 ±STEER_MAX_DIFF
  */
 void Steering_Control(float error)
 {
     float turn;
-    static float filtered_error = 0.0f;       // 在线时的滤波值
-    static float last_error_processed = 0.0f; // D项计算用
-    float error_processed;                    // 最终用于控制的误差值
-    
-    // ========== 滤波策略选择 ==========
-    if (g_lost) {
-        // 丢线时：直接使用原始误差，不滤波，快速响应
-        error_processed = error;
-    } else {
-        // 在线时：弱滤波（新数据权重0.6，减少滞后）
-        filtered_error = 0.4f * filtered_error + 0.6f * error;
-        error_processed = filtered_error;
-    }
+    static float last_error = 0.0f;
     
     // ========== 死区处理 ==========
     // 误差小于死区阈值时，不转向
-    if (fabsf(error_processed) < STEER_DEAD)
+    if (fabsf(error) < STEER_DEAD)
     {
         turn = 0.0f;
-        last_error_processed = 0.0f;
+        last_error = 0.0f;
     }
     else
     {
         // ========== P + 平方P 控制 ==========
-        // 线性项：KP * error_processed
-        // 平方项：KPP * error_processed * |error_processed|（大弯增益更大）
-        turn = STEER_KP * error_processed + STEER_KPP * error_processed * fabsf(error_processed);
+        // 线性项：KP * error
+        // 平方项：KPP * error * |error|（大弯增益更大）
+        turn = STEER_KP * error + STEER_KPP * error * fabsf(error);
         
         // ========== D项控制 ==========
-        // 用处理后的误差变化率
-        float d_term = (error_processed - last_error_processed) / 0.01f;  // 10ms周期
+        // 用原始误差的变化率
+        float d_term = (error - last_error) / 0.01f;  // 10ms周期
         turn += STEER_KD * d_term;
         
-        last_error_processed = error_processed;
+        last_error = error;
     }
+    
+    // ========== 陀螺仪阻尼 ==========
+    // 与旋转方向相反的阻力，抑制过冲和直线摆动
+    turn -= STEER_KDAMP * gyro_z;
     
     // ========== 限幅 ==========
     // 限制最大差速，防止电机输出饱和

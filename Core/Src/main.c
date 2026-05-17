@@ -27,11 +27,11 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
-#include "ir_track.h"
+#include "gray_sensor.h"
 #include "calibrate.h"
-#include "error_pid.h"
 #include "steering.h"
 #include "drv8833.h"
+#include "jy61p.h"
 
 /* USER CODE END Includes */
 
@@ -69,13 +69,21 @@ int __io_putchar(int ch) {
   return ch;
 }
 
+// 新灰度传感器串口接收字节（USART3）
+uint8_t gray_rx_byte = 0;
+
 // 串口接收中断回调函数
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
-  if (huart->Instance == USART3) {
-    // 处理红外模块数据 (USART3连接红外模块)
-    extern uint8_t ir_rx_byte;
-    IR_Track_ProcessByte(ir_rx_byte);
-    HAL_UART_Receive_IT(&huart3, &ir_rx_byte, 1);
+  if (huart->Instance == USART2) {
+    // 处理JY61P陀螺仪数据 (USART2连接JY61P)
+    extern uint8_t jy61p_rx_byte;
+    jy61p_ReceiveData(jy61p_rx_byte);
+    HAL_UART_Receive_IT(&huart2, &jy61p_rx_byte, 1);
+  }
+  else if (huart->Instance == USART3) {
+    // 处理新灰度传感器数据 (USART3连接新传感器)
+    GraySensor_ProcessByte(gray_rx_byte);
+    HAL_UART_Receive_IT(&huart3, &gray_rx_byte, 1);
   }
 }
 
@@ -129,20 +137,22 @@ int main(void)
   // 启动TIM3定时器（10ms中断周期）
   HAL_TIM_Base_Start_IT(&htim3);
   
-  // 初始化红外循迹模块
-  IR_Track_Init();
+  // 初始化新灰度传感器模块
+  GraySensor_Init();
+  
+  // 启动JY61P陀螺仪串口中断接收（USART2）
+  extern uint8_t jy61p_rx_byte;
+  HAL_UART_Receive_IT(&huart2, &jy61p_rx_byte, 1);
+  
+  // 启动新灰度传感器串口中断接收（USART3）
+  HAL_UART_Receive_IT(&huart3, &gray_rx_byte, 1);
   
   printf("\r\n========================================\r\n");
-  printf("8路红外循迹模块测试程序\r\n");
+  printf("新灰度传感器巡线程序\r\n");
   printf("========================================\r\n");
-  printf("USART3 连接红外模块 (PB10=TX, PB11=RX)\r\n");
+  printf("USART3 连接灰度传感器 (PB10=TX, PB11=RX)\r\n");
   printf("USART1 用于调试输出 (PA9=TX, PA10=RX)\r\n");
   printf("========================================\r\n\r\n");
-  
-  // 发送数字量命令
-  IR_Track_SendControl(0, 0, 1);
-  printf("已发送启动命令: $0,0,1# (仅数字量)\r\n");
-  printf("========================================\r\n");
   printf("启动模块就绪\r\n");
   printf("操作说明:\r\n");
   printf("  按一下按钮 -> 倒计时2秒启动\r\n");
@@ -154,26 +164,11 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    // 检查是否收到新数据包（仅处理数字量）
-    if (g_new_package_flag == 1) {
-      g_new_package_flag = 0;
-      
-      // 处理数字型数据
-      if (g_Dmode_Data == 1) {
-        IR_Track_DealDigitalData();
-      }
-    }
-    
-    // 调试输出：启动就绪后打印控制信息
-    if (g_ready)
-    {
-      printf("IR: %d%d%d%d%d%d%d%d Err=%.2f Turn=%.1f L=%.1f R=%.1f\r\n",
-             IR_Data_number[0], IR_Data_number[1], IR_Data_number[2], IR_Data_number[3],
-             IR_Data_number[4], IR_Data_number[5], IR_Data_number[6], IR_Data_number[7],
-             g_error, g_turn,
-             DRV8833_GetLeftTargetSpeed(), DRV8833_GetRightTargetSpeed());
-      HAL_Delay(200);  // 每200ms打印一次
-    }
+    // 调试打印：显示传感器、控制、陀螺仪等关键信息
+    printf("Off=%d Err=%.2f Turn=%.1f Dig=0x%02X GZ=%.1f L=%.1f R=%.1f\r\n",
+           g_offset, g_error, g_turn, g_digital, gyro_z,
+           DRV8833_GetLeftTargetSpeed(), DRV8833_GetRightTargetSpeed());
+    HAL_Delay(200);
 
     /* USER CODE END WHILE */
 
