@@ -230,12 +230,12 @@ void TIM3_IRQHandler(void)
       if (g_digital != 0x00)
       {
         // 有线：偏航量归一化为 g_error
-        g_error = (float)g_offset * 0.004268f;
+        g_error = (float)g_offset * 0.04268f;   // 35.0/820
         Steering_Control(g_error);
         
         // 记录转向方向
-        if (g_turn > 1.0f) turn_direction = +1;
-        else if (g_turn < -1.0f) turn_direction = -1;
+        if (g_turn > 10.0f) turn_direction = +1;
+        else if (g_turn < -10.0f) turn_direction = -1;
       }
       else
       {
