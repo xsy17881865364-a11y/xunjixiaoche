@@ -220,7 +220,7 @@ void TIM3_IRQHandler(void)
   // 丢线计时和自动停车相关静态变量
   static uint8_t  lost_counter = 0;       // 丢线计时器（单位：10ms）
   static uint8_t  auto_stopped = 0;       // 自动停车标志：1=已自动停车，0=正常
-  #define LOST_TIMEOUT  20                // 丢线超时阈值：40次 × 10ms = 0.4秒
+  #define LOST_TIMEOUT  10                // 丢线超时阈值：40次 × 10ms = 0.4秒
 
   if (g_ready)
   {
@@ -272,7 +272,7 @@ void TIM3_IRQHandler(void)
       else
       {
         // 全白，丢线：固定差速强制转向
-        float force_turn = 30.0f * (float)turn_direction;
+        float force_turn = 40.0f * (float)turn_direction;
         if (force_turn > 50.0f) force_turn = 50.0f;
         if (force_turn < -50.0f) force_turn = -50.0f;
         g_turn = force_turn;
