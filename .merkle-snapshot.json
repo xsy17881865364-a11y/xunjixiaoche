@@ -1,0 +1,2236 @@
+{
+  "rootHash": "89dc1afdada1261d3a3b06d82e80e0ef0849dc79328a6642d7e14f6acd732ac7",
+  "timestamp": 1779886115529,
+  "fileCount": 124,
+  "files": [
+    {
+      "path": "Core\\Inc\\FreeRTOSConfig.h",
+      "hash": "3f99725e0a176679e4f9e56651a8b5f004eca938f9928d0869e78eaa8c9ff670",
+      "size": 7554,
+      "modified": 1777385950091
+    },
+    {
+      "path": "Core\\Inc\\calibrate.h",
+      "hash": "e7916745fc9a684127dc06a94ef3cfb9589c176f6872c1aeb7836ccce90130b5",
+      "size": 3094,
+      "modified": 1778247985285.073
+    },
+    {
+      "path": "Core\\Inc\\dianjiPID.h",
+      "hash": "042e43ac65592f250ece474293aaa03cfd61f7737b6bb28a88eabbfc79df0285",
+      "size": 673,
+      "modified": 1777194240073.3232
+    },
+    {
+      "path": "Core\\Inc\\drv8833.h",
+      "hash": "d51ee4cf26dfe66a05cd1da7163bccb6ce4b19e9657669b9318558956b976726",
+      "size": 4368,
+      "modified": 1777545570637.8865
+    },
+    {
+      "path": "Core\\Inc\\filter.h",
+      "hash": "8e1ce4f8b118571c688bec83eb26a20633e4c0353739d2394b0bb988edcaa2a1",
+      "size": 1764,
+      "modified": 1765603820000
+    },
+    {
+      "path": "Core\\Inc\\font.h",
+      "hash": "bb40bc0995e10e400e6594eca36e1b76fab8d4a6b2c3854dcdd40c7d8ac1fae6",
+      "size": 1298,
+      "modified": 1762850380000
+    },
+    {
+      "path": "Core\\Inc\\gpio.h",
+      "hash": "e2d62f964a0b7f238384ed6a20a181d09df9647240a268dc547acf5b35099f74",
+      "size": 1313,
+      "modified": 1776137672427
+    },
+    {
+      "path": "Core\\Inc\\gray_sensor.h",
+      "hash": "0d4c87cb3b9bf489286debd2f16b6dd5c4c6115549028e45c026ab7edba7b86c",
+      "size": 1432,
+      "modified": 1779002274430.4497
+    },
+    {
+      "path": "Core\\Inc\\i2c.h",
+      "hash": "eb80a849593d82f19c3267372fa302e2e38253c453f327717b317df370d0fa93",
+      "size": 1345,
+      "modified": 1776436222939
+    },
+    {
+      "path": "Core\\Inc\\jy61p.h",
+      "hash": "369a2aef4aaf45ba39102a7e3e8731e3e2863f0ff4a0407532550e21693417b9",
+      "size": 190,
+      "modified": 1778327604802.9434
+    },
+    {
+      "path": "Core\\Inc\\main.h",
+      "hash": "e07a43ebc634ce451e2f80884378d112e048e06235fb49fdc2d9a2b5057d28c5",
+      "size": 2003,
+      "modified": 1776137674608
+    },
+    {
+      "path": "Core\\Inc\\oled.h",
+      "hash": "3108eeb7f715b92465d40a58bd6e5ec418420c48889bd74fcf1c6eb0e1f6acf6",
+      "size": 1628,
+      "modified": 1776499386428.7705
+    },
+    {
+      "path": "Core\\Inc\\rtc.h",
+      "hash": "98675064f82ca3021bcacf9e6e0845e27d78ee75e37368e17d35d40d47a12d38",
+      "size": 1343,
+      "modified": 1776137673137
+    },
+    {
+      "path": "Core\\Inc\\steering.h",
+      "hash": "da1282575ac6aa2be9f5406cdf9da5276078e8bb8c9ac8ac8ea55e977d01efe8",
+      "size": 1853,
+      "modified": 1779885339813.3918
+    },
+    {
+      "path": "Core\\Inc\\stm32f4xx_hal_conf.h",
+      "hash": "4e65b3fefab30349c6ea9dbd455899073ed42305f3f14cbcef6f0acfd76a944e",
+      "size": 20025,
+      "modified": 1776436223501
+    },
+    {
+      "path": "Core\\Inc\\stm32f4xx_it.h",
+      "hash": "66fd3c8b73dd75272bab8e50f8148b2e9353148b47dcfc954e3922c53d9eb766",
+      "size": 2048,
+      "modified": 1777718583424
+    },
+    {
+      "path": "Core\\Inc\\tim.h",
+      "hash": "2654120194119da69b457f4670b067ae6c125a646b18ee7d802bfd5916d30a9a",
+      "size": 1582,
+      "modified": 1777107974346
+    },
+    {
+      "path": "Core\\Inc\\usart.h",
+      "hash": "6295c53f36a77d18300beef8324e37fd3cd769d7f0b37488e6f7bcde75a0cec8",
+      "size": 1504,
+      "modified": 1777548844064
+    },
+    {
+      "path": "Core\\Src\\calibrate.c",
+      "hash": "140a95f62680651f73fda54427188d84e24726bb5b8475d35d3f6adf33d45e18",
+      "size": 4905,
+      "modified": 1778247962125.858
+    },
+    {
+      "path": "Core\\Src\\dianjiPID.c",
+      "hash": "e0969f6a5d0308ba54bdd06187bb53baa1c118570654afd9e7ae84f385df617b",
+      "size": 1326,
+      "modified": 1778299107250.396
+    },
+    {
+      "path": "Core\\Src\\drv8833.c",
+      "hash": "0087108eeda331791e99d2c98da083cfacc1d5aee44c156782bcdb655d0396e8",
+      "size": 13922,
+      "modified": 1779016341765.6533
+    },
+    {
+      "path": "Core\\Src\\filter.c",
+      "hash": "cdb800bd305e52ad967c28b7dd49ad9e959ef31babbfdcf6055f4e35be9d7a01",
+      "size": 3660,
+      "modified": 1765603820000
+    },
+    {
+      "path": "Core\\Src\\font.c",
+      "hash": "9dca8326f79d5914985fac5c909ac1b8ec39bbb948688b80ddddab997a2d1759",
+      "size": 49890,
+      "modified": 1762850380000
+    },
+    {
+      "path": "Core\\Src\\freertos.c",
+      "hash": "21d4d53b0ce02be8b1d34425e7f71022a5391a659b8a9e5a4f173d2e6d94cd4c",
+      "size": 3601,
+      "modified": 1777385950146
+    },
+    {
+      "path": "Core\\Src\\gpio.c",
+      "hash": "005f229fccf62ee19fc40bde80b8e67e43c215be624fb958a0de5b25d3913272",
+      "size": 2629,
+      "modified": 1777799773416
+    },
+    {
+      "path": "Core\\Src\\gray_sensor.c",
+      "hash": "119aef318ea165921c12109f3b6abf1a315bc1dfc6e85df070ad316ef04adb8e",
+      "size": 2250,
+      "modified": 1779877663507.7937
+    },
+    {
+      "path": "Core\\Src\\i2c.c",
+      "hash": "a67fb5ad3523c9594e1e4915b06ef8b9275837f65bd378b0f1df459486152985",
+      "size": 3048,
+      "modified": 1776436222901
+    },
+    {
+      "path": "Core\\Src\\jy61p.c",
+      "hash": "24be460d8ab9ce992d28fc23d72d2fe9a39af83e3e3d766755f53bbe4591caad",
+      "size": 2400,
+      "modified": 1779884547978.0144
+    },
+    {
+      "path": "Core\\Src\\main.c",
+      "hash": "9ced36734cac9d43b4b6be1d807298a6324b7cce07e493b946b5eca7fc71340a",
+      "size": 7493,
+      "modified": 1779015667495.2058
+    },
+    {
+      "path": "Core\\Src\\oled.c",
+      "hash": "7135e72b31545a05e61ac43599375de02b415a17a8cca1be2fd9d87cadfd52fc",
+      "size": 20115,
+      "modified": 1762850380000
+    },
+    {
+      "path": "Core\\Src\\rtc.c",
+      "hash": "9d51a71868761b8adb27e01e91cd6c3d9cbf75b16eb38b8248ef344c29063430",
+      "size": 2639,
+      "modified": 1776137673081
+    },
+    {
+      "path": "Core\\Src\\steering.c",
+      "hash": "97e62a124910be5bce334c0804de71e80c661b13afee2ce2fbbb8431e37e4e21",
+      "size": 2865,
+      "modified": 1779884547978.0144
+    },
+    {
+      "path": "Core\\Src\\stm32f4xx_hal_msp.c",
+      "hash": "9d5ffdac64a8e773dffed849028f385dfb3dcb9fd2955683107255f49cf2a0a0",
+      "size": 2231,
+      "modified": 1777386361130.922
+    },
+    {
+      "path": "Core\\Src\\stm32f4xx_hal_timebase_tim.c",
+      "hash": "f22ffc93d9d5ec6336b03896758cefbf6610129735dd151e2017198b80566914",
+      "size": 4483,
+      "modified": 1777385950984
+    },
+    {
+      "path": "Core\\Src\\stm32f4xx_it.c",
+      "hash": "5c21e0bb78a1f0fe185089801a91962c57c57837299710cd662fcc5232b08e9d",
+      "size": 12328,
+      "modified": 1779884547979.0146
+    },
+    {
+      "path": "Core\\Src\\syscalls.c",
+      "hash": "03c06c72eafb44b499814cf9234aba57dd830f345d9b8779b5d7090e78517600",
+      "size": 5109,
+      "modified": 1776137675482.1033
+    },
+    {
+      "path": "Core\\Src\\sysmem.c",
+      "hash": "ad20f7b1fa1e7c73330727747222cf2ffa3245ebf035230ee9a157545e79df95",
+      "size": 2986,
+      "modified": 1776137675468.0962
+    },
+    {
+      "path": "Core\\Src\\system_stm32f4xx.c",
+      "hash": "a31929eab936ac98db060c18917118acf79dc96e1f03ed4b57d614535dd06d70",
+      "size": 26695,
+      "modified": 1761916418786.6838
+    },
+    {
+      "path": "Core\\Src\\tim.c",
+      "hash": "4d797f8cbaf3a4d336d896446cc554f22d1159cb2287e0dcfd1d9253370b6f99",
+      "size": 11544,
+      "modified": 1777386361131.9224
+    },
+    {
+      "path": "Core\\Src\\usart.c",
+      "hash": "1f25fa17e0232b88df34a579a1bf50db8b356ac224c83bf544f5c4a834276820",
+      "size": 7464,
+      "modified": 1777718583204
+    },
+    {
+      "path": "Drivers\\CMSIS\\Device\\ST\\STM32F4xx\\Include\\stm32f4xx.h",
+      "hash": "a19edea6b2f4df2ab3c567782c4d313a52319c4303bd56ad7dd1d0e077014657",
+      "size": 11928,
+      "modified": 1761916418704.9014
+    },
+    {
+      "path": "Drivers\\CMSIS\\Device\\ST\\STM32F4xx\\Include\\system_stm32f4xx.h",
+      "hash": "02c067d5a135f540c03215dc834b1e60a97bbd4e55bfd3994b0c82a15ea3012a",
+      "size": 2214,
+      "modified": 1761916418671.3909
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\cachel1_armv7.h",
+      "hash": "2e336a64f60a9c0eaf5a08e2c4845d94da86c3fd84d219d0d0c9f530e63bc9c3",
+      "size": 12087,
+      "modified": 1761916418916.4612
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\cmsis_armcc.h",
+      "hash": "5bc0d7ed8e36e9bcb868c4042fff350c702eca305df4162fb00384789e35ee1c",
+      "size": 27999,
+      "modified": 1761916418913.4612
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\cmsis_armclang.h",
+      "hash": "d5da2b48204f0d0cf1ff38ffccb527e5706cd0a091ff0a331eb41d6596c33fe5",
+      "size": 48417,
+      "modified": 1761916418901.9417
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\cmsis_armclang_ltm.h",
+      "hash": "3e8ffb284f4f155de3ea93841cca853b41d5e812b53e52c64c3d4a67b7f1ec7c",
+      "size": 56021,
+      "modified": 1761916418911.46
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\cmsis_compiler.h",
+      "hash": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8",
+      "size": 9481,
+      "modified": 1761916418903.948
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\cmsis_gcc.h",
+      "hash": "43bfd1fe69fbbc2ca70aaf7d43cc3e20f16e0c7f66e1bdef9b51af6dc14b2617",
+      "size": 63374,
+      "modified": 1761916418900.9353
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\cmsis_iccarm.h",
+      "hash": "2d255c8429e507e52cb603f2970bed4cc4a6cdcc3eb7fc7997385abad7364837",
+      "size": 29069,
+      "modified": 1761916418904.9478
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\cmsis_version.h",
+      "hash": "184c19fd3ee73632edf35a0b4d49cd48be75fbf49e6ccb19d9db05fa83bea4b3",
+      "size": 1680,
+      "modified": 1761916418917.4604
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_armv81mml.h",
+      "hash": "a40954bccbf202bd65ee721ea688122561e005c9f9f9d18e082280c5b897d0e4",
+      "size": 276640,
+      "modified": 1761916418895.431
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_armv8mbl.h",
+      "hash": "458b1e6788079ded52adc7d06383701c865ca97b67c5e7a0a44884194f91a842",
+      "size": 115004,
+      "modified": 1761916418902.95
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_armv8mml.h",
+      "hash": "5a68204fa31cda7d04d41c9ceaf3f4b1217908f59366f757ee778181c7cc8cb9",
+      "size": 183191,
+      "modified": 1761916418908.9468
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_cm0.h",
+      "hash": "ac13cb645f108666a0e57c93467872660d6bc860a839f840dc870b7a5863b4bf",
+      "size": 41643,
+      "modified": 1761916418899.4294
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_cm0plus.h",
+      "hash": "a09fa9c6b8b21d1920bce15b98aa56182b027e9278cca0b154812bac2aea3cfa",
+      "size": 49877,
+      "modified": 1761916418915.4636
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_cm1.h",
+      "hash": "944bf0c4f940eef30a632cd99d5dcfe8270e8a8431eb98c0f081bcf4f61f728e",
+      "size": 42626,
+      "modified": 1761916418899.4294
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_cm23.h",
+      "hash": "77822e9738885394ec52fca6f617452b823a0b55e2664ee225e65576cf0e8f2d",
+      "size": 121556,
+      "modified": 1761916418896.4292
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_cm3.h",
+      "hash": "c9937781259a8897adf514445441c68570087d6a72a558d8a4afe75cdb62dbd2",
+      "size": 109529,
+      "modified": 1761916418912.462
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_cm33.h",
+      "hash": "225c47c36230edaa314f1e7a45b38279f6ab4d58faeb132226db35f7007d58aa",
+      "size": 189524,
+      "modified": 1761916418900.9353
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_cm35p.h",
+      "hash": "206b427589981b78169c1d9b73e898e4e8de4efbd76fd0c2df7df81d645b9fa2",
+      "size": 189539,
+      "modified": 1761916418910.453
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_cm4.h",
+      "hash": "f5b63d52dd1557b15ca414cb59c264f595a7b5669db2a5878dffe22f4caedc8c",
+      "size": 120975,
+      "modified": 1761916418904.9478
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_cm7.h",
+      "hash": "e974d0a91752487d0154457cd422c37667328e9ddb7ba4fa2fed479a63577f63",
+      "size": 138948,
+      "modified": 1761916418905.9473
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_sc000.h",
+      "hash": "c81377a69a4ea8ecaead42194f2ce8ab59bd4ee7bd638e423f5b1f5ec283d154",
+      "size": 46562,
+      "modified": 1761916418912.462
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_sc300.h",
+      "hash": "73dd461c12c7d3a693840df3084fd8f85122095c6f21fa3d779b0f3eceaebad5",
+      "size": 108524,
+      "modified": 1761916418908.9468
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\core_starmc1.h",
+      "hash": "92d8661f2947d00da91653d04794cde0593fdaafb3438842a0477775716aafc5",
+      "size": 193055,
+      "modified": 1761916418897.4353
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\mpu_armv7.h",
+      "hash": "29206b52ee02290ed6f5a5415ebd4187de802cf176d9b3cb844390d8e5571372",
+      "size": 11731,
+      "modified": 1761916418916.4612
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\mpu_armv8.h",
+      "hash": "2c7d22a344cedcc1e35380d1f76f0e6c55da5e3101e6a41fd85497d1841fe8c9",
+      "size": 11370,
+      "modified": 1761916418895.431
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\pac_armv81.h",
+      "hash": "d76f5cc0c59a59e035115f700b8e8d95b7b98ecb99a2924e885f82a94903d984",
+      "size": 6062,
+      "modified": 1761916418898.4292
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\pmu_armv8.h",
+      "hash": "cea8c105c5f41ba831fe4d9e8e39758068cd4c414383348dc2835d6be447cca0",
+      "size": 22786,
+      "modified": 1761916418901.9417
+    },
+    {
+      "path": "Drivers\\CMSIS\\Include\\tz_context.h",
+      "hash": "45565c8cb04c653aabaf3cceddfc848b6a0de28c20d4f7e3d475a992c7eee788",
+      "size": 2687,
+      "modified": 1761916418915.4636
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\Legacy\\stm32_hal_legacy.h",
+      "hash": "8c2d2feb90e8ed88fe5756f3f1616a2b67aa1cd0858da8b130ed69607688c8c0",
+      "size": 240833,
+      "modified": 1761916418456.529
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal.h",
+      "hash": "6942f40453fee331e026179cfac4c0f24ffe6313fedcb68af9c3382f702dbaf5",
+      "size": 12683,
+      "modified": 1761916418460.5474
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_cortex.h",
+      "hash": "d96dba22903abda49d66cad29ac0c49357e6a27cf9cb03dfd8c6db71b61a7fca",
+      "size": 17098,
+      "modified": 1761916418470.5544
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_def.h",
+      "hash": "c8eb3f7b393f8c5a0c32e16ccfa101c83ddb59e96bd42239b8a5c5d4da83e97f",
+      "size": 7563,
+      "modified": 1761916418484.6
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_dma.h",
+      "hash": "71c38dfd65c5415b388375147e5317c7ac018b39893d6fd0ac1c897f4313329c",
+      "size": 37869,
+      "modified": 1761916418485.6003
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_dma_ex.h",
+      "hash": "3ee15423d73ac394de39e7b65821775966389b13749ff0849894548ab6968676",
+      "size": 2651,
+      "modified": 1761916418462.554
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_exti.h",
+      "hash": "61e8f76bdb45dedf38fef592504e10418ca410952c7a209cd271b45ac835833a",
+      "size": 14833,
+      "modified": 1761916418461.5564
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_flash.h",
+      "hash": "10be06c6e06fcf4eb11e236641948aed861898fea235c606ae221fa72bc46638",
+      "size": 14303,
+      "modified": 1761916418462.554
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_flash_ex.h",
+      "hash": "7c206f5dbed3c147a6f090ab808933132a1b06b8339623ad7174fd0a222e981c",
+      "size": 64011,
+      "modified": 1761916418469.555
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_flash_ramfunc.h",
+      "hash": "f18a6eabc99f56483566f9231ca33c780afa98bc93929e60bb419b5e544eee2a",
+      "size": 2206,
+      "modified": 1761916418482.5923
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_gpio.h",
+      "hash": "0b40fc83363b64d3c7396a202be7a914ceaa7735ab0fa81d566ed320102b23fb",
+      "size": 13687,
+      "modified": 1761916418480.5828
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_gpio_ex.h",
+      "hash": "4091beefc5bf8b250f376d400f43ca028ef7378e1c7ba5c9eb5de64ec74231c0",
+      "size": 81141,
+      "modified": 1761916418452.5254
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_i2c.h",
+      "hash": "80d2996918dc151f7d0c17a025f13571cb60916ac560996471872dc3dfa58342",
+      "size": 35718,
+      "modified": 1761916418475.072
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_i2c_ex.h",
+      "hash": "d46fb65afdc6181b0cea8f80db433d102099734183b1dbcffee4c0682f4ee112",
+      "size": 3089,
+      "modified": 1761916418495.1123
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_pwr.h",
+      "hash": "d6f6abc4af3d5a1ca59d886f5a9154e44f257a43af77c7f18173f160825ed6b5",
+      "size": 14456,
+      "modified": 1761916418481.592
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_pwr_ex.h",
+      "hash": "1794b88c5e080858c0205a2e94340c0250ac9171b3a3f01cad6d050005a1b09d",
+      "size": 15884,
+      "modified": 1761916418484.6
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_rcc.h",
+      "hash": "eb6911d964b1cf8a83993b19c8feb9845e8793d7c0e5d643390b53207c8b078e",
+      "size": 73468,
+      "modified": 1761916418459.042
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_rtc.h",
+      "hash": "8ee9c9c9f1f511ddd25d181a7167a5b493c518c9af38c59ec62a31d567739036",
+      "size": 39556,
+      "modified": 1761916418450.517
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_rtc_ex.h",
+      "hash": "7beb87fff3de8e121925528c3a3ec97d3e66cd2f140e001c42c3b78a65822dcc",
+      "size": 46059,
+      "modified": 1761916418474.073
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_tim.h",
+      "hash": "63f00354e2a5e8d3a8d211fc736517273e12b99a1eb782aa7a2670cb1264a16d",
+      "size": 122010,
+      "modified": 1761916418471.0603
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_tim_ex.h",
+      "hash": "aa6695d64677e8a7b46d719da3d81049290f42383c17e76271605bc68143fd1e",
+      "size": 16732,
+      "modified": 1761916418483.6
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_uart.h",
+      "hash": "42528bc9caa6e2fe96b7e6d7b3fcdf35d8d85ae38d33195a233e18a072f157a1",
+      "size": 45527,
+      "modified": 1761916418491.104
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_bus.h",
+      "hash": "95a518139f74d14a4477519b5172675347990e9fa637bd3948c69bd475bd7c88",
+      "size": 99874,
+      "modified": 1761916418489.599
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_cortex.h",
+      "hash": "d8b268ca207e51864d1a71ce14fff316c57d09e62a04d0c28310b4a1008e6f17",
+      "size": 24301,
+      "modified": 1761916418468.5554
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_dma.h",
+      "hash": "39e89050700e16304e04643e29c162b6aaa9f3bfe53880cd78c255ce46104e82",
+      "size": 106997,
+      "modified": 1761916418479.0732
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_exti.h",
+      "hash": "6da580d41ebdcfd7349e29666a2e561c8e2c2e01f6e7ef29dfec6ebf6ae237df",
+      "size": 34065,
+      "modified": 1761916418461.5564
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_gpio.h",
+      "hash": "e46857f5f9a5f5a2d13ca2d6925dc9e66dfa7fc56a2cc72e54b891bdb88e2f16",
+      "size": 37445,
+      "modified": 1761916418491.104
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_i2c.h",
+      "hash": "3e2af1eab1a3e6f4c59f24b3c880b8de8b5deb03086bad482417230551c97a34",
+      "size": 69359,
+      "modified": 1761916418462.554
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_pwr.h",
+      "hash": "229af558bfeef8bb88d2224277b083c3b927c5c2612991fdeba00dad56255abc",
+      "size": 31539,
+      "modified": 1761916418473.0725
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_rtc.h",
+      "hash": "c4d24c2b7b8d799b8583eaf29db4ead644c4b772b116a6976912031c6c1d8903",
+      "size": 138138,
+      "modified": 1761916418486.6
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_system.h",
+      "hash": "d634a419a55e99b4a641fecc055e1f602d8a418bd7d822cf2f812a0965ac9a3e",
+      "size": 70672,
+      "modified": 1761916418480.5828
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_tim.h",
+      "hash": "0d7eb3fd74100ee33cf592c6edb2e340d85ac320364702a6cc1d0e9d22da66d2",
+      "size": 174976,
+      "modified": 1761916418487.599
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_usart.h",
+      "hash": "982c4448c49ddc7c6c71bd788e5354f05e96aca5e98edd0626f8ffcaefc65e79",
+      "size": 97617,
+      "modified": 1761916418457.0337
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_utils.h",
+      "hash": "535cb625cfcd461d6054549bf04d25ef939ec5754f77731a5f9fd92728280ded",
+      "size": 10642,
+      "modified": 1761916418484.6
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal.c",
+      "hash": "97e715cda2a34bd564b59ce4ba9b16bd29651f8f229161105aaec666d76ea91a",
+      "size": 19188,
+      "modified": 1761916418287.5837
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_cortex.c",
+      "hash": "9aaa0f19137d700616bec01a5a806786c24e3f3386120365c5d2addaa4055505",
+      "size": 19368,
+      "modified": 1761916418292.094
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dma.c",
+      "hash": "a345a1b1fe0221c827d5ad21d5a0f5387296bc2c075e06e5b8539c23da5678e4",
+      "size": 39525,
+      "modified": 1761916418305.6216
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dma_ex.c",
+      "hash": "90cafb5a5b17a46b478770ef4abdc9a641cb395419abbb80f288138a63d44582",
+      "size": 10274,
+      "modified": 1761916418252.5
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_exti.c",
+      "hash": "f56651f86e5d89e8bba3bcb331353e00f291db15c902927a205d81bbe8951e6d",
+      "size": 15072,
+      "modified": 1761916418248.9856
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_flash.c",
+      "hash": "8bf12eeb6e6cfc12a17587ed6d761724e0835a4a3dc0f6b14a8d1ca068bcb55b",
+      "size": 24084,
+      "modified": 1761916418294.1
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_flash_ex.c",
+      "hash": "51a70deb9b19dd43f6f202430fae052f2deb26c39232c09c79230c8d8a61f773",
+      "size": 49826,
+      "modified": 1761916418285.584
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_flash_ramfunc.c",
+      "hash": "d3b426e8cb9d617f9064d2b0cea2a1d02b7bb6a74cba3f094779d6e922e477e3",
+      "size": 5965,
+      "modified": 1761916418272.0498
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_gpio.c",
+      "hash": "408908b15477b6ce2b0b9703caabcb053293d98f2f109d6e6940e076a6a3902b",
+      "size": 18844,
+      "modified": 1761916418252.5
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_i2c.c",
+      "hash": "d3686886a87d018a6a5f26c9760fc7a80ad2d520b9e856916a983302fc6a3442",
+      "size": 248908,
+      "modified": 1761916418266.541
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_i2c_ex.c",
+      "hash": "6f0863aaf210e9f446f194c34035b59b7de4ad617743e7e94a0f7a4232c96596",
+      "size": 5532,
+      "modified": 1761916418262.5317
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_pwr.c",
+      "hash": "d779468a95df34421bf6c8417136a79aa910753381a644afa9ed10b185ae18b5",
+      "size": 21984,
+      "modified": 1761916418308.6218
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_pwr_ex.c",
+      "hash": "4409dddc0d2019f918d0ddebecf659f06d4de3f9aa28566621a16ea47203331f",
+      "size": 22773,
+      "modified": 1761916418287.5837
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_rcc.c",
+      "hash": "f3ac468e2f415adb74281107c0dec1448008950b64a7bb11c14cbe3ee1a936de",
+      "size": 42493,
+      "modified": 1761916418282.5776
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_rcc_ex.c",
+      "hash": "526324811fa113c3eadfa84cd24ea5e607ad8e8bf003a2085456c04b734ca25e",
+      "size": 156313,
+      "modified": 1761916418255.5054
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_rtc.c",
+      "hash": "b623b3aadf21e717c0553ae8d0b27934ac857f4e2f77f3e46100f8d9547fac79",
+      "size": 67212,
+      "modified": 1761916418295.0999
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_rtc_ex.c",
+      "hash": "b976832f322691a673562e70f1b7356f9535a8223a1282ba04b9e179d4767fc9",
+      "size": 60543,
+      "modified": 1761916418306.6216
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_tim.c",
+      "hash": "a7dea3b10a771a380915007b9ece123654c6bd2a40f611102220df9bfdd143e4",
+      "size": 244117,
+      "modified": 1761916418246.9858
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_tim_ex.c",
+      "hash": "4471b582d56545fbd48725401249b4a2a728ccc0d933b3f1a02e2b09dda8d8fa",
+      "size": 81598,
+      "modified": 1761916418293.0996
+    },
+    {
+      "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_uart.c",
+      "hash": "a74ed3a9a13a4fcbaada9e6f88f7d4fcabe2a75852a6ce4c09f8d4314a2e851a",
+      "size": 136921,
+      "modified": 1761916418254.5056
+    }
+  ],
+  "tree": {
+    "hash": "89dc1afdada1261d3a3b06d82e80e0ef0849dc79328a6642d7e14f6acd732ac7",
+    "left": {
+      "hash": "3ee413ea340881321f0b20a8ec1e9d1e69a82d85b16c0bff7264a3fe4a66afb2",
+      "left": {
+        "hash": "f091eadebd13b3c6a348b6cdda26e0f391d26f72c895bcae8b903a84c0b91118",
+        "left": {
+          "hash": "db80a6f45eb84d27bf1b9995b2dcac4a027d8749258c9e58514d09c9cb9f1f53",
+          "left": {
+            "hash": "843856e08e454359a4e0fdbb3504c7266cbc2d5b0fda88ec37fac5623c0b97f8",
+            "left": {
+              "hash": "eb561dbeb33e0ffaf8d0e5c9bd08fa7e164dd679fe6ccfd36975f954807f68a7",
+              "left": {
+                "hash": "81d51418d6fb771ae3d3f2339f0b44ec04692cd9a36bce7a4209834d093ced04",
+                "left": {
+                  "hash": "e7916745fc9a684127dc06a94ef3cfb9589c176f6872c1aeb7836ccce90130b5",
+                  "file": {
+                    "path": "Core\\Inc\\calibrate.h",
+                    "hash": "e7916745fc9a684127dc06a94ef3cfb9589c176f6872c1aeb7836ccce90130b5",
+                    "size": 3094,
+                    "modified": 1778247985285.073
+                  }
+                },
+                "right": {
+                  "hash": "042e43ac65592f250ece474293aaa03cfd61f7737b6bb28a88eabbfc79df0285",
+                  "file": {
+                    "path": "Core\\Inc\\dianjiPID.h",
+                    "hash": "042e43ac65592f250ece474293aaa03cfd61f7737b6bb28a88eabbfc79df0285",
+                    "size": 673,
+                    "modified": 1777194240073.3232
+                  }
+                }
+              },
+              "right": {
+                "hash": "b6165b376f2086a92b0a1833f30fc4de439df56ee8dac944276e78f81e5014bc",
+                "left": {
+                  "hash": "d51ee4cf26dfe66a05cd1da7163bccb6ce4b19e9657669b9318558956b976726",
+                  "file": {
+                    "path": "Core\\Inc\\drv8833.h",
+                    "hash": "d51ee4cf26dfe66a05cd1da7163bccb6ce4b19e9657669b9318558956b976726",
+                    "size": 4368,
+                    "modified": 1777545570637.8865
+                  }
+                },
+                "right": {
+                  "hash": "8e1ce4f8b118571c688bec83eb26a20633e4c0353739d2394b0bb988edcaa2a1",
+                  "file": {
+                    "path": "Core\\Inc\\filter.h",
+                    "hash": "8e1ce4f8b118571c688bec83eb26a20633e4c0353739d2394b0bb988edcaa2a1",
+                    "size": 1764,
+                    "modified": 1765603820000
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "63307198f4353aa61577091b553919eb6f189e220d24a045d2decc9e29d7b372",
+              "left": {
+                "hash": "ca99d3aff84e0aa5ae8240c62b5476693a934b35e9b6aefd12efa85790b14449",
+                "left": {
+                  "hash": "bb40bc0995e10e400e6594eca36e1b76fab8d4a6b2c3854dcdd40c7d8ac1fae6",
+                  "file": {
+                    "path": "Core\\Inc\\font.h",
+                    "hash": "bb40bc0995e10e400e6594eca36e1b76fab8d4a6b2c3854dcdd40c7d8ac1fae6",
+                    "size": 1298,
+                    "modified": 1762850380000
+                  }
+                },
+                "right": {
+                  "hash": "3f99725e0a176679e4f9e56651a8b5f004eca938f9928d0869e78eaa8c9ff670",
+                  "file": {
+                    "path": "Core\\Inc\\FreeRTOSConfig.h",
+                    "hash": "3f99725e0a176679e4f9e56651a8b5f004eca938f9928d0869e78eaa8c9ff670",
+                    "size": 7554,
+                    "modified": 1777385950091
+                  }
+                }
+              },
+              "right": {
+                "hash": "5dc7003b2faae9c2ca017ddb91de6d9d397d928b14a3b2100d85b7ff6e106aeb",
+                "left": {
+                  "hash": "e2d62f964a0b7f238384ed6a20a181d09df9647240a268dc547acf5b35099f74",
+                  "file": {
+                    "path": "Core\\Inc\\gpio.h",
+                    "hash": "e2d62f964a0b7f238384ed6a20a181d09df9647240a268dc547acf5b35099f74",
+                    "size": 1313,
+                    "modified": 1776137672427
+                  }
+                },
+                "right": {
+                  "hash": "0d4c87cb3b9bf489286debd2f16b6dd5c4c6115549028e45c026ab7edba7b86c",
+                  "file": {
+                    "path": "Core\\Inc\\gray_sensor.h",
+                    "hash": "0d4c87cb3b9bf489286debd2f16b6dd5c4c6115549028e45c026ab7edba7b86c",
+                    "size": 1432,
+                    "modified": 1779002274430.4497
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "hash": "a18de76aee21328430052b1207f012b37f9cd76b1debda2811ed3fbbd58c223a",
+            "left": {
+              "hash": "87f472a2b53c2841ed13c0425a804b6e68038ff25ca6b3f3657c3b4fdd1e29e9",
+              "left": {
+                "hash": "b699081621e41d19b5e45d8ce327bd1f22b78f2310a4cafa96e32ad9f069b2ee",
+                "left": {
+                  "hash": "eb80a849593d82f19c3267372fa302e2e38253c453f327717b317df370d0fa93",
+                  "file": {
+                    "path": "Core\\Inc\\i2c.h",
+                    "hash": "eb80a849593d82f19c3267372fa302e2e38253c453f327717b317df370d0fa93",
+                    "size": 1345,
+                    "modified": 1776436222939
+                  }
+                },
+                "right": {
+                  "hash": "369a2aef4aaf45ba39102a7e3e8731e3e2863f0ff4a0407532550e21693417b9",
+                  "file": {
+                    "path": "Core\\Inc\\jy61p.h",
+                    "hash": "369a2aef4aaf45ba39102a7e3e8731e3e2863f0ff4a0407532550e21693417b9",
+                    "size": 190,
+                    "modified": 1778327604802.9434
+                  }
+                }
+              },
+              "right": {
+                "hash": "992f43c4a6d414f1b2cbdce644b0a2f876030da0ecb315c9fca0ea3458c4869e",
+                "left": {
+                  "hash": "e07a43ebc634ce451e2f80884378d112e048e06235fb49fdc2d9a2b5057d28c5",
+                  "file": {
+                    "path": "Core\\Inc\\main.h",
+                    "hash": "e07a43ebc634ce451e2f80884378d112e048e06235fb49fdc2d9a2b5057d28c5",
+                    "size": 2003,
+                    "modified": 1776137674608
+                  }
+                },
+                "right": {
+                  "hash": "3108eeb7f715b92465d40a58bd6e5ec418420c48889bd74fcf1c6eb0e1f6acf6",
+                  "file": {
+                    "path": "Core\\Inc\\oled.h",
+                    "hash": "3108eeb7f715b92465d40a58bd6e5ec418420c48889bd74fcf1c6eb0e1f6acf6",
+                    "size": 1628,
+                    "modified": 1776499386428.7705
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "6234a6c8ba7adbc011af8a41a8a689be4d757960a181dd501ae64223bb6cd1bf",
+              "left": {
+                "hash": "3416d56f84dbb02e38d0b44adae86fbe03d776926af206621095669c253194a8",
+                "left": {
+                  "hash": "98675064f82ca3021bcacf9e6e0845e27d78ee75e37368e17d35d40d47a12d38",
+                  "file": {
+                    "path": "Core\\Inc\\rtc.h",
+                    "hash": "98675064f82ca3021bcacf9e6e0845e27d78ee75e37368e17d35d40d47a12d38",
+                    "size": 1343,
+                    "modified": 1776137673137
+                  }
+                },
+                "right": {
+                  "hash": "da1282575ac6aa2be9f5406cdf9da5276078e8bb8c9ac8ac8ea55e977d01efe8",
+                  "file": {
+                    "path": "Core\\Inc\\steering.h",
+                    "hash": "da1282575ac6aa2be9f5406cdf9da5276078e8bb8c9ac8ac8ea55e977d01efe8",
+                    "size": 1853,
+                    "modified": 1779885339813.3918
+                  }
+                }
+              },
+              "right": {
+                "hash": "3516bd039e05611a08ddf5a669706eb24a74e53a1749ebc0c5527113d90f3d74",
+                "left": {
+                  "hash": "4e65b3fefab30349c6ea9dbd455899073ed42305f3f14cbcef6f0acfd76a944e",
+                  "file": {
+                    "path": "Core\\Inc\\stm32f4xx_hal_conf.h",
+                    "hash": "4e65b3fefab30349c6ea9dbd455899073ed42305f3f14cbcef6f0acfd76a944e",
+                    "size": 20025,
+                    "modified": 1776436223501
+                  }
+                },
+                "right": {
+                  "hash": "66fd3c8b73dd75272bab8e50f8148b2e9353148b47dcfc954e3922c53d9eb766",
+                  "file": {
+                    "path": "Core\\Inc\\stm32f4xx_it.h",
+                    "hash": "66fd3c8b73dd75272bab8e50f8148b2e9353148b47dcfc954e3922c53d9eb766",
+                    "size": 2048,
+                    "modified": 1777718583424
+                  }
+                }
+              }
+            }
+          }
+        },
+        "right": {
+          "hash": "27912d1d8edf96856d8feae9f0bfded104da831c2ccafc387180d136e8a6f0d8",
+          "left": {
+            "hash": "aa647d4537aa943df7ddb53de1f768b8af5f7f3e4e4a328b960d4e30b7192d57",
+            "left": {
+              "hash": "08374c599ec4a6b295c1aeee22c387e0bd90ab4436cbf181ad454e01aaf81180",
+              "left": {
+                "hash": "27717d80f0a3572a6517f328c25832ff96fb5c4a1dc412fd9e0aeb29ae02a049",
+                "left": {
+                  "hash": "2654120194119da69b457f4670b067ae6c125a646b18ee7d802bfd5916d30a9a",
+                  "file": {
+                    "path": "Core\\Inc\\tim.h",
+                    "hash": "2654120194119da69b457f4670b067ae6c125a646b18ee7d802bfd5916d30a9a",
+                    "size": 1582,
+                    "modified": 1777107974346
+                  }
+                },
+                "right": {
+                  "hash": "6295c53f36a77d18300beef8324e37fd3cd769d7f0b37488e6f7bcde75a0cec8",
+                  "file": {
+                    "path": "Core\\Inc\\usart.h",
+                    "hash": "6295c53f36a77d18300beef8324e37fd3cd769d7f0b37488e6f7bcde75a0cec8",
+                    "size": 1504,
+                    "modified": 1777548844064
+                  }
+                }
+              },
+              "right": {
+                "hash": "0c99ea7717d6d1f5b6c09664c1fc659107f3c8909710e62ea33dd0465659f51c",
+                "left": {
+                  "hash": "140a95f62680651f73fda54427188d84e24726bb5b8475d35d3f6adf33d45e18",
+                  "file": {
+                    "path": "Core\\Src\\calibrate.c",
+                    "hash": "140a95f62680651f73fda54427188d84e24726bb5b8475d35d3f6adf33d45e18",
+                    "size": 4905,
+                    "modified": 1778247962125.858
+                  }
+                },
+                "right": {
+                  "hash": "e0969f6a5d0308ba54bdd06187bb53baa1c118570654afd9e7ae84f385df617b",
+                  "file": {
+                    "path": "Core\\Src\\dianjiPID.c",
+                    "hash": "e0969f6a5d0308ba54bdd06187bb53baa1c118570654afd9e7ae84f385df617b",
+                    "size": 1326,
+                    "modified": 1778299107250.396
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "b19439a66882feceaec68e0085841cab1695446bac26f51cd1bf08d7c637fa19",
+              "left": {
+                "hash": "a8bace3bff9a5b100c81188a4722a80c1664f6e5820cff2901294d245ae9adff",
+                "left": {
+                  "hash": "0087108eeda331791e99d2c98da083cfacc1d5aee44c156782bcdb655d0396e8",
+                  "file": {
+                    "path": "Core\\Src\\drv8833.c",
+                    "hash": "0087108eeda331791e99d2c98da083cfacc1d5aee44c156782bcdb655d0396e8",
+                    "size": 13922,
+                    "modified": 1779016341765.6533
+                  }
+                },
+                "right": {
+                  "hash": "cdb800bd305e52ad967c28b7dd49ad9e959ef31babbfdcf6055f4e35be9d7a01",
+                  "file": {
+                    "path": "Core\\Src\\filter.c",
+                    "hash": "cdb800bd305e52ad967c28b7dd49ad9e959ef31babbfdcf6055f4e35be9d7a01",
+                    "size": 3660,
+                    "modified": 1765603820000
+                  }
+                }
+              },
+              "right": {
+                "hash": "35dc11616c8188a471281d55b4f449fe17ee5f624e971acae31f2bfa74972cd0",
+                "left": {
+                  "hash": "9dca8326f79d5914985fac5c909ac1b8ec39bbb948688b80ddddab997a2d1759",
+                  "file": {
+                    "path": "Core\\Src\\font.c",
+                    "hash": "9dca8326f79d5914985fac5c909ac1b8ec39bbb948688b80ddddab997a2d1759",
+                    "size": 49890,
+                    "modified": 1762850380000
+                  }
+                },
+                "right": {
+                  "hash": "21d4d53b0ce02be8b1d34425e7f71022a5391a659b8a9e5a4f173d2e6d94cd4c",
+                  "file": {
+                    "path": "Core\\Src\\freertos.c",
+                    "hash": "21d4d53b0ce02be8b1d34425e7f71022a5391a659b8a9e5a4f173d2e6d94cd4c",
+                    "size": 3601,
+                    "modified": 1777385950146
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "hash": "a6482fa455040c63bd87b993e3257321e63b283c56cee9ab0321bf1cdc0506d1",
+            "left": {
+              "hash": "e13ba3dcecb840d2194ef67df3e035fb9a25078ccab3da91283373ee129caff7",
+              "left": {
+                "hash": "697639ac196bfbdb4e90a6d8002e60c65fd1e05b8e6635c4f537a16e7ab73a7a",
+                "left": {
+                  "hash": "005f229fccf62ee19fc40bde80b8e67e43c215be624fb958a0de5b25d3913272",
+                  "file": {
+                    "path": "Core\\Src\\gpio.c",
+                    "hash": "005f229fccf62ee19fc40bde80b8e67e43c215be624fb958a0de5b25d3913272",
+                    "size": 2629,
+                    "modified": 1777799773416
+                  }
+                },
+                "right": {
+                  "hash": "119aef318ea165921c12109f3b6abf1a315bc1dfc6e85df070ad316ef04adb8e",
+                  "file": {
+                    "path": "Core\\Src\\gray_sensor.c",
+                    "hash": "119aef318ea165921c12109f3b6abf1a315bc1dfc6e85df070ad316ef04adb8e",
+                    "size": 2250,
+                    "modified": 1779877663507.7937
+                  }
+                }
+              },
+              "right": {
+                "hash": "9f08f101b8db5f95d4ae384dd2ad6c6daa8e5131b09c1af644cd52508bff017a",
+                "left": {
+                  "hash": "a67fb5ad3523c9594e1e4915b06ef8b9275837f65bd378b0f1df459486152985",
+                  "file": {
+                    "path": "Core\\Src\\i2c.c",
+                    "hash": "a67fb5ad3523c9594e1e4915b06ef8b9275837f65bd378b0f1df459486152985",
+                    "size": 3048,
+                    "modified": 1776436222901
+                  }
+                },
+                "right": {
+                  "hash": "24be460d8ab9ce992d28fc23d72d2fe9a39af83e3e3d766755f53bbe4591caad",
+                  "file": {
+                    "path": "Core\\Src\\jy61p.c",
+                    "hash": "24be460d8ab9ce992d28fc23d72d2fe9a39af83e3e3d766755f53bbe4591caad",
+                    "size": 2400,
+                    "modified": 1779884547978.0144
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "d9331b15b9860f469039a5f62c28caf37b19996f4ff2e0bbfc3762bda50a7214",
+              "left": {
+                "hash": "c9437447edba7cc995bbaaee9dbbec5941ad158cd541e1f483c86f89835502e2",
+                "left": {
+                  "hash": "9ced36734cac9d43b4b6be1d807298a6324b7cce07e493b946b5eca7fc71340a",
+                  "file": {
+                    "path": "Core\\Src\\main.c",
+                    "hash": "9ced36734cac9d43b4b6be1d807298a6324b7cce07e493b946b5eca7fc71340a",
+                    "size": 7493,
+                    "modified": 1779015667495.2058
+                  }
+                },
+                "right": {
+                  "hash": "7135e72b31545a05e61ac43599375de02b415a17a8cca1be2fd9d87cadfd52fc",
+                  "file": {
+                    "path": "Core\\Src\\oled.c",
+                    "hash": "7135e72b31545a05e61ac43599375de02b415a17a8cca1be2fd9d87cadfd52fc",
+                    "size": 20115,
+                    "modified": 1762850380000
+                  }
+                }
+              },
+              "right": {
+                "hash": "422abad7b63bc1b95b78fc7048048b2fbc83b756705627c37e7ec62c5e5c6020",
+                "left": {
+                  "hash": "9d51a71868761b8adb27e01e91cd6c3d9cbf75b16eb38b8248ef344c29063430",
+                  "file": {
+                    "path": "Core\\Src\\rtc.c",
+                    "hash": "9d51a71868761b8adb27e01e91cd6c3d9cbf75b16eb38b8248ef344c29063430",
+                    "size": 2639,
+                    "modified": 1776137673081
+                  }
+                },
+                "right": {
+                  "hash": "97e62a124910be5bce334c0804de71e80c661b13afee2ce2fbbb8431e37e4e21",
+                  "file": {
+                    "path": "Core\\Src\\steering.c",
+                    "hash": "97e62a124910be5bce334c0804de71e80c661b13afee2ce2fbbb8431e37e4e21",
+                    "size": 2865,
+                    "modified": 1779884547978.0144
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "hash": "34f6ec40cdcea8d7ab14177b349adbd4fe708127fee413665f394c5487c79ce9",
+        "left": {
+          "hash": "2143258fe25e51ee50b0ff07d5c18043156e6d3d1908a671a5180215f0a134f0",
+          "left": {
+            "hash": "f7c37eb62abef16ca832f4b98b6aeab8a638dd8320424d185387ad8fb1d79e2c",
+            "left": {
+              "hash": "866a333421bbc8b7636152b7ed1e13b8ddf8fbea2d0cdb336652873983673ff2",
+              "left": {
+                "hash": "87fc15f2252ffb2b6655bb834451882b1b20880cb30e2e05637344bdf0d44aca",
+                "left": {
+                  "hash": "9d5ffdac64a8e773dffed849028f385dfb3dcb9fd2955683107255f49cf2a0a0",
+                  "file": {
+                    "path": "Core\\Src\\stm32f4xx_hal_msp.c",
+                    "hash": "9d5ffdac64a8e773dffed849028f385dfb3dcb9fd2955683107255f49cf2a0a0",
+                    "size": 2231,
+                    "modified": 1777386361130.922
+                  }
+                },
+                "right": {
+                  "hash": "f22ffc93d9d5ec6336b03896758cefbf6610129735dd151e2017198b80566914",
+                  "file": {
+                    "path": "Core\\Src\\stm32f4xx_hal_timebase_tim.c",
+                    "hash": "f22ffc93d9d5ec6336b03896758cefbf6610129735dd151e2017198b80566914",
+                    "size": 4483,
+                    "modified": 1777385950984
+                  }
+                }
+              },
+              "right": {
+                "hash": "cc76d5b852badb9639de4725fc6da969e750acdba4ceafb58a011d1456c068e3",
+                "left": {
+                  "hash": "5c21e0bb78a1f0fe185089801a91962c57c57837299710cd662fcc5232b08e9d",
+                  "file": {
+                    "path": "Core\\Src\\stm32f4xx_it.c",
+                    "hash": "5c21e0bb78a1f0fe185089801a91962c57c57837299710cd662fcc5232b08e9d",
+                    "size": 12328,
+                    "modified": 1779884547979.0146
+                  }
+                },
+                "right": {
+                  "hash": "03c06c72eafb44b499814cf9234aba57dd830f345d9b8779b5d7090e78517600",
+                  "file": {
+                    "path": "Core\\Src\\syscalls.c",
+                    "hash": "03c06c72eafb44b499814cf9234aba57dd830f345d9b8779b5d7090e78517600",
+                    "size": 5109,
+                    "modified": 1776137675482.1033
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "68231ec871f51f288488141f975c99f6753919442e40d92ef6f13b4a276dd39b",
+              "left": {
+                "hash": "77bfecd25864d8379497697ce65716fc675befd116a79e51fca3f5705b38de90",
+                "left": {
+                  "hash": "ad20f7b1fa1e7c73330727747222cf2ffa3245ebf035230ee9a157545e79df95",
+                  "file": {
+                    "path": "Core\\Src\\sysmem.c",
+                    "hash": "ad20f7b1fa1e7c73330727747222cf2ffa3245ebf035230ee9a157545e79df95",
+                    "size": 2986,
+                    "modified": 1776137675468.0962
+                  }
+                },
+                "right": {
+                  "hash": "a31929eab936ac98db060c18917118acf79dc96e1f03ed4b57d614535dd06d70",
+                  "file": {
+                    "path": "Core\\Src\\system_stm32f4xx.c",
+                    "hash": "a31929eab936ac98db060c18917118acf79dc96e1f03ed4b57d614535dd06d70",
+                    "size": 26695,
+                    "modified": 1761916418786.6838
+                  }
+                }
+              },
+              "right": {
+                "hash": "68b13f38e21c4d2bcfbd9308f8668fbe7cd0e7d807af57b05c428001dcc68249",
+                "left": {
+                  "hash": "4d797f8cbaf3a4d336d896446cc554f22d1159cb2287e0dcfd1d9253370b6f99",
+                  "file": {
+                    "path": "Core\\Src\\tim.c",
+                    "hash": "4d797f8cbaf3a4d336d896446cc554f22d1159cb2287e0dcfd1d9253370b6f99",
+                    "size": 11544,
+                    "modified": 1777386361131.9224
+                  }
+                },
+                "right": {
+                  "hash": "1f25fa17e0232b88df34a579a1bf50db8b356ac224c83bf544f5c4a834276820",
+                  "file": {
+                    "path": "Core\\Src\\usart.c",
+                    "hash": "1f25fa17e0232b88df34a579a1bf50db8b356ac224c83bf544f5c4a834276820",
+                    "size": 7464,
+                    "modified": 1777718583204
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "hash": "de6e32f3f52331b47c0e78a017888e4575bf21e4912fed18dba9a3bc24e1dc26",
+            "left": {
+              "hash": "96fc3facd3006f83d8ef7574b2e9c97953b0902c237e27bbb0afa17f8fc3384c",
+              "left": {
+                "hash": "6f2f0ffe066bc90a3ec809dd55c54ef8a69e9f717c5e8f691bfef97869247407",
+                "left": {
+                  "hash": "a19edea6b2f4df2ab3c567782c4d313a52319c4303bd56ad7dd1d0e077014657",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Device\\ST\\STM32F4xx\\Include\\stm32f4xx.h",
+                    "hash": "a19edea6b2f4df2ab3c567782c4d313a52319c4303bd56ad7dd1d0e077014657",
+                    "size": 11928,
+                    "modified": 1761916418704.9014
+                  }
+                },
+                "right": {
+                  "hash": "02c067d5a135f540c03215dc834b1e60a97bbd4e55bfd3994b0c82a15ea3012a",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Device\\ST\\STM32F4xx\\Include\\system_stm32f4xx.h",
+                    "hash": "02c067d5a135f540c03215dc834b1e60a97bbd4e55bfd3994b0c82a15ea3012a",
+                    "size": 2214,
+                    "modified": 1761916418671.3909
+                  }
+                }
+              },
+              "right": {
+                "hash": "6e05043ef79c5ff62ef54015208c6d77d2afaab9b1bb47d6d686fc87cceacdbd",
+                "left": {
+                  "hash": "2e336a64f60a9c0eaf5a08e2c4845d94da86c3fd84d219d0d0c9f530e63bc9c3",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\cachel1_armv7.h",
+                    "hash": "2e336a64f60a9c0eaf5a08e2c4845d94da86c3fd84d219d0d0c9f530e63bc9c3",
+                    "size": 12087,
+                    "modified": 1761916418916.4612
+                  }
+                },
+                "right": {
+                  "hash": "5bc0d7ed8e36e9bcb868c4042fff350c702eca305df4162fb00384789e35ee1c",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\cmsis_armcc.h",
+                    "hash": "5bc0d7ed8e36e9bcb868c4042fff350c702eca305df4162fb00384789e35ee1c",
+                    "size": 27999,
+                    "modified": 1761916418913.4612
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "1dcdccd62b13e6fca513ae2b5d32cd2de1a7d33e601cc875cece282951577e0c",
+              "left": {
+                "hash": "d2bcb69bc11fab8529429fbbb7f94770a8145272c64343b80f755222d94403af",
+                "left": {
+                  "hash": "3e8ffb284f4f155de3ea93841cca853b41d5e812b53e52c64c3d4a67b7f1ec7c",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\cmsis_armclang_ltm.h",
+                    "hash": "3e8ffb284f4f155de3ea93841cca853b41d5e812b53e52c64c3d4a67b7f1ec7c",
+                    "size": 56021,
+                    "modified": 1761916418911.46
+                  }
+                },
+                "right": {
+                  "hash": "d5da2b48204f0d0cf1ff38ffccb527e5706cd0a091ff0a331eb41d6596c33fe5",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\cmsis_armclang.h",
+                    "hash": "d5da2b48204f0d0cf1ff38ffccb527e5706cd0a091ff0a331eb41d6596c33fe5",
+                    "size": 48417,
+                    "modified": 1761916418901.9417
+                  }
+                }
+              },
+              "right": {
+                "hash": "b8eea3bb311189e9a7c55c5b84198b5938f02937efb9b351d8a740ee56f03520",
+                "left": {
+                  "hash": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\cmsis_compiler.h",
+                    "hash": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8",
+                    "size": 9481,
+                    "modified": 1761916418903.948
+                  }
+                },
+                "right": {
+                  "hash": "43bfd1fe69fbbc2ca70aaf7d43cc3e20f16e0c7f66e1bdef9b51af6dc14b2617",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\cmsis_gcc.h",
+                    "hash": "43bfd1fe69fbbc2ca70aaf7d43cc3e20f16e0c7f66e1bdef9b51af6dc14b2617",
+                    "size": 63374,
+                    "modified": 1761916418900.9353
+                  }
+                }
+              }
+            }
+          }
+        },
+        "right": {
+          "hash": "0dc8593da2c79fec6aa40ceb750298531da1cc1e8ddb0fbddbaff324ba0fafa0",
+          "left": {
+            "hash": "a2a4f627e829ba749844710fbe1e45cd99c6582e9b502ed378313017bc1dfec9",
+            "left": {
+              "hash": "0d815387787e793d8246aa92babae12f080124170862191aaef5f03521169902",
+              "left": {
+                "hash": "97a8f00c4f2852474fed7ba93910617178984133900047346a38117ad33613fa",
+                "left": {
+                  "hash": "2d255c8429e507e52cb603f2970bed4cc4a6cdcc3eb7fc7997385abad7364837",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\cmsis_iccarm.h",
+                    "hash": "2d255c8429e507e52cb603f2970bed4cc4a6cdcc3eb7fc7997385abad7364837",
+                    "size": 29069,
+                    "modified": 1761916418904.9478
+                  }
+                },
+                "right": {
+                  "hash": "184c19fd3ee73632edf35a0b4d49cd48be75fbf49e6ccb19d9db05fa83bea4b3",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\cmsis_version.h",
+                    "hash": "184c19fd3ee73632edf35a0b4d49cd48be75fbf49e6ccb19d9db05fa83bea4b3",
+                    "size": 1680,
+                    "modified": 1761916418917.4604
+                  }
+                }
+              },
+              "right": {
+                "hash": "e8d259614cd39237564ed8521639b28891cbeca567224eb24e23afa1626d27c4",
+                "left": {
+                  "hash": "a40954bccbf202bd65ee721ea688122561e005c9f9f9d18e082280c5b897d0e4",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_armv81mml.h",
+                    "hash": "a40954bccbf202bd65ee721ea688122561e005c9f9f9d18e082280c5b897d0e4",
+                    "size": 276640,
+                    "modified": 1761916418895.431
+                  }
+                },
+                "right": {
+                  "hash": "458b1e6788079ded52adc7d06383701c865ca97b67c5e7a0a44884194f91a842",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_armv8mbl.h",
+                    "hash": "458b1e6788079ded52adc7d06383701c865ca97b67c5e7a0a44884194f91a842",
+                    "size": 115004,
+                    "modified": 1761916418902.95
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "310152cd44d2d5c4d673133b617daabab69e9bcf5f67d97a8070fa387483d034",
+              "left": {
+                "hash": "5fcc6399e7eaea11bc9ed1029082bad7ce71970667300cf7ac661e50215c0a4c",
+                "left": {
+                  "hash": "5a68204fa31cda7d04d41c9ceaf3f4b1217908f59366f757ee778181c7cc8cb9",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_armv8mml.h",
+                    "hash": "5a68204fa31cda7d04d41c9ceaf3f4b1217908f59366f757ee778181c7cc8cb9",
+                    "size": 183191,
+                    "modified": 1761916418908.9468
+                  }
+                },
+                "right": {
+                  "hash": "ac13cb645f108666a0e57c93467872660d6bc860a839f840dc870b7a5863b4bf",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_cm0.h",
+                    "hash": "ac13cb645f108666a0e57c93467872660d6bc860a839f840dc870b7a5863b4bf",
+                    "size": 41643,
+                    "modified": 1761916418899.4294
+                  }
+                }
+              },
+              "right": {
+                "hash": "f700e5f087db3ff43decc3df7cec41c3c2417362f3fd317d970ee47ba4fe1ebb",
+                "left": {
+                  "hash": "a09fa9c6b8b21d1920bce15b98aa56182b027e9278cca0b154812bac2aea3cfa",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_cm0plus.h",
+                    "hash": "a09fa9c6b8b21d1920bce15b98aa56182b027e9278cca0b154812bac2aea3cfa",
+                    "size": 49877,
+                    "modified": 1761916418915.4636
+                  }
+                },
+                "right": {
+                  "hash": "944bf0c4f940eef30a632cd99d5dcfe8270e8a8431eb98c0f081bcf4f61f728e",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_cm1.h",
+                    "hash": "944bf0c4f940eef30a632cd99d5dcfe8270e8a8431eb98c0f081bcf4f61f728e",
+                    "size": 42626,
+                    "modified": 1761916418899.4294
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "hash": "cf66902090be926fbfa1e9ec0416c80787c23f0a7acfc3c35121b7717ad20f34",
+            "left": {
+              "hash": "9fb778ceae0ea43a89a1f4c7f7654a3f251053b2a495dccb5f6f70e0895be0b1",
+              "left": {
+                "hash": "ae832d421b45c30b2051979825793f02117647d88e405d72af9a3a7fe33ad404",
+                "left": {
+                  "hash": "77822e9738885394ec52fca6f617452b823a0b55e2664ee225e65576cf0e8f2d",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_cm23.h",
+                    "hash": "77822e9738885394ec52fca6f617452b823a0b55e2664ee225e65576cf0e8f2d",
+                    "size": 121556,
+                    "modified": 1761916418896.4292
+                  }
+                },
+                "right": {
+                  "hash": "c9937781259a8897adf514445441c68570087d6a72a558d8a4afe75cdb62dbd2",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_cm3.h",
+                    "hash": "c9937781259a8897adf514445441c68570087d6a72a558d8a4afe75cdb62dbd2",
+                    "size": 109529,
+                    "modified": 1761916418912.462
+                  }
+                }
+              },
+              "right": {
+                "hash": "67d1386ac594e1c8a70fbbca748e2040c0b6b6d62a0a461595696b7081cf8d2d",
+                "left": {
+                  "hash": "225c47c36230edaa314f1e7a45b38279f6ab4d58faeb132226db35f7007d58aa",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_cm33.h",
+                    "hash": "225c47c36230edaa314f1e7a45b38279f6ab4d58faeb132226db35f7007d58aa",
+                    "size": 189524,
+                    "modified": 1761916418900.9353
+                  }
+                },
+                "right": {
+                  "hash": "206b427589981b78169c1d9b73e898e4e8de4efbd76fd0c2df7df81d645b9fa2",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_cm35p.h",
+                    "hash": "206b427589981b78169c1d9b73e898e4e8de4efbd76fd0c2df7df81d645b9fa2",
+                    "size": 189539,
+                    "modified": 1761916418910.453
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "b136f941e4e7bd564e0f23b83cbe11f7f1ec3a05fa931d25f353d1eb8f7922ad",
+              "left": {
+                "hash": "fd2875a5e50e6497c926bb27de51769dbbbd6cce41019d78a283d3576e697390",
+                "left": {
+                  "hash": "f5b63d52dd1557b15ca414cb59c264f595a7b5669db2a5878dffe22f4caedc8c",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_cm4.h",
+                    "hash": "f5b63d52dd1557b15ca414cb59c264f595a7b5669db2a5878dffe22f4caedc8c",
+                    "size": 120975,
+                    "modified": 1761916418904.9478
+                  }
+                },
+                "right": {
+                  "hash": "e974d0a91752487d0154457cd422c37667328e9ddb7ba4fa2fed479a63577f63",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_cm7.h",
+                    "hash": "e974d0a91752487d0154457cd422c37667328e9ddb7ba4fa2fed479a63577f63",
+                    "size": 138948,
+                    "modified": 1761916418905.9473
+                  }
+                }
+              },
+              "right": {
+                "hash": "288f33ab6feafa380b5381389a8d8974c1b6271520accb91cc94bb63b7cc5caa",
+                "left": {
+                  "hash": "c81377a69a4ea8ecaead42194f2ce8ab59bd4ee7bd638e423f5b1f5ec283d154",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_sc000.h",
+                    "hash": "c81377a69a4ea8ecaead42194f2ce8ab59bd4ee7bd638e423f5b1f5ec283d154",
+                    "size": 46562,
+                    "modified": 1761916418912.462
+                  }
+                },
+                "right": {
+                  "hash": "73dd461c12c7d3a693840df3084fd8f85122095c6f21fa3d779b0f3eceaebad5",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_sc300.h",
+                    "hash": "73dd461c12c7d3a693840df3084fd8f85122095c6f21fa3d779b0f3eceaebad5",
+                    "size": 108524,
+                    "modified": 1761916418908.9468
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "right": {
+      "hash": "60806405ab6758e1ebda53435b96948b5bab77b0181a221277b83e2449dc5985",
+      "left": {
+        "hash": "84ae85b6991fd185b89d3bf12a1c4708b528132765bc9105259dd6ac5ecbbbd3",
+        "left": {
+          "hash": "7dbbfbfa5ae4537df03a99693824f98e3e2960c836a6edc78e17d2d380906b80",
+          "left": {
+            "hash": "2babbf8a358ac1d5b68becaae568dece84628c9835725092eb1481c45818b7dd",
+            "left": {
+              "hash": "d027f841e859b7420a811826d2d2f755b1af62956a46620b94b1a2a8badb6920",
+              "left": {
+                "hash": "d2ddff3410c573cead1724d05ad20f55d76bf3a6eb078ac5cc4271d198cc9683",
+                "left": {
+                  "hash": "92d8661f2947d00da91653d04794cde0593fdaafb3438842a0477775716aafc5",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\core_starmc1.h",
+                    "hash": "92d8661f2947d00da91653d04794cde0593fdaafb3438842a0477775716aafc5",
+                    "size": 193055,
+                    "modified": 1761916418897.4353
+                  }
+                },
+                "right": {
+                  "hash": "29206b52ee02290ed6f5a5415ebd4187de802cf176d9b3cb844390d8e5571372",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\mpu_armv7.h",
+                    "hash": "29206b52ee02290ed6f5a5415ebd4187de802cf176d9b3cb844390d8e5571372",
+                    "size": 11731,
+                    "modified": 1761916418916.4612
+                  }
+                }
+              },
+              "right": {
+                "hash": "d3ec36a5bbdb4d79480fab2f32aa41b1413e1bbb2aeb6c6106e1b919c01fd73b",
+                "left": {
+                  "hash": "2c7d22a344cedcc1e35380d1f76f0e6c55da5e3101e6a41fd85497d1841fe8c9",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\mpu_armv8.h",
+                    "hash": "2c7d22a344cedcc1e35380d1f76f0e6c55da5e3101e6a41fd85497d1841fe8c9",
+                    "size": 11370,
+                    "modified": 1761916418895.431
+                  }
+                },
+                "right": {
+                  "hash": "d76f5cc0c59a59e035115f700b8e8d95b7b98ecb99a2924e885f82a94903d984",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\pac_armv81.h",
+                    "hash": "d76f5cc0c59a59e035115f700b8e8d95b7b98ecb99a2924e885f82a94903d984",
+                    "size": 6062,
+                    "modified": 1761916418898.4292
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "f42348c0815bdf8cdb2e37c07b26dfa92c90683b171b49b21c4421dc70de1396",
+              "left": {
+                "hash": "e16559eac2f34915b0426fd143adf6f2156472e82c2989aa85ece578b9380c78",
+                "left": {
+                  "hash": "cea8c105c5f41ba831fe4d9e8e39758068cd4c414383348dc2835d6be447cca0",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\pmu_armv8.h",
+                    "hash": "cea8c105c5f41ba831fe4d9e8e39758068cd4c414383348dc2835d6be447cca0",
+                    "size": 22786,
+                    "modified": 1761916418901.9417
+                  }
+                },
+                "right": {
+                  "hash": "45565c8cb04c653aabaf3cceddfc848b6a0de28c20d4f7e3d475a992c7eee788",
+                  "file": {
+                    "path": "Drivers\\CMSIS\\Include\\tz_context.h",
+                    "hash": "45565c8cb04c653aabaf3cceddfc848b6a0de28c20d4f7e3d475a992c7eee788",
+                    "size": 2687,
+                    "modified": 1761916418915.4636
+                  }
+                }
+              },
+              "right": {
+                "hash": "999ee76d0d705f0fe040f0c109764e35a2883893ba6fa86b234c6a99bd50eb45",
+                "left": {
+                  "hash": "8c2d2feb90e8ed88fe5756f3f1616a2b67aa1cd0858da8b130ed69607688c8c0",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\Legacy\\stm32_hal_legacy.h",
+                    "hash": "8c2d2feb90e8ed88fe5756f3f1616a2b67aa1cd0858da8b130ed69607688c8c0",
+                    "size": 240833,
+                    "modified": 1761916418456.529
+                  }
+                },
+                "right": {
+                  "hash": "d96dba22903abda49d66cad29ac0c49357e6a27cf9cb03dfd8c6db71b61a7fca",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_cortex.h",
+                    "hash": "d96dba22903abda49d66cad29ac0c49357e6a27cf9cb03dfd8c6db71b61a7fca",
+                    "size": 17098,
+                    "modified": 1761916418470.5544
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "hash": "749f0a217fa709d9dd42cd8994ee243898cde4f8038d87a7f01e4335003bc343",
+            "left": {
+              "hash": "3162a432a230152065dae96692f8aded8dab0f3086e48203cce02a880b92e7a2",
+              "left": {
+                "hash": "8aa08a759ca5c5f6f545a4b9e2b25f66aadd87de777cf36a1d7a3505e4f65b72",
+                "left": {
+                  "hash": "c8eb3f7b393f8c5a0c32e16ccfa101c83ddb59e96bd42239b8a5c5d4da83e97f",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_def.h",
+                    "hash": "c8eb3f7b393f8c5a0c32e16ccfa101c83ddb59e96bd42239b8a5c5d4da83e97f",
+                    "size": 7563,
+                    "modified": 1761916418484.6
+                  }
+                },
+                "right": {
+                  "hash": "3ee15423d73ac394de39e7b65821775966389b13749ff0849894548ab6968676",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_dma_ex.h",
+                    "hash": "3ee15423d73ac394de39e7b65821775966389b13749ff0849894548ab6968676",
+                    "size": 2651,
+                    "modified": 1761916418462.554
+                  }
+                }
+              },
+              "right": {
+                "hash": "08ab0473c90a189c5d550bb5574cf77fbe4c1a43a80bf3aa6f7d5509c9f9096d",
+                "left": {
+                  "hash": "71c38dfd65c5415b388375147e5317c7ac018b39893d6fd0ac1c897f4313329c",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_dma.h",
+                    "hash": "71c38dfd65c5415b388375147e5317c7ac018b39893d6fd0ac1c897f4313329c",
+                    "size": 37869,
+                    "modified": 1761916418485.6003
+                  }
+                },
+                "right": {
+                  "hash": "61e8f76bdb45dedf38fef592504e10418ca410952c7a209cd271b45ac835833a",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_exti.h",
+                    "hash": "61e8f76bdb45dedf38fef592504e10418ca410952c7a209cd271b45ac835833a",
+                    "size": 14833,
+                    "modified": 1761916418461.5564
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "234a1a2e1df190d2b036f6e804f00492783cd61ac08fadaf0743d55ba2de5a2a",
+              "left": {
+                "hash": "403f0a0f32c6fd2a98e74af049e631df439d2a15021c836521d92290d9b38017",
+                "left": {
+                  "hash": "7c206f5dbed3c147a6f090ab808933132a1b06b8339623ad7174fd0a222e981c",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_flash_ex.h",
+                    "hash": "7c206f5dbed3c147a6f090ab808933132a1b06b8339623ad7174fd0a222e981c",
+                    "size": 64011,
+                    "modified": 1761916418469.555
+                  }
+                },
+                "right": {
+                  "hash": "f18a6eabc99f56483566f9231ca33c780afa98bc93929e60bb419b5e544eee2a",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_flash_ramfunc.h",
+                    "hash": "f18a6eabc99f56483566f9231ca33c780afa98bc93929e60bb419b5e544eee2a",
+                    "size": 2206,
+                    "modified": 1761916418482.5923
+                  }
+                }
+              },
+              "right": {
+                "hash": "87947c96011acbe16b7e47c7b1ed76a6d546cadb231e0caaa8a29416ea6c54bd",
+                "left": {
+                  "hash": "10be06c6e06fcf4eb11e236641948aed861898fea235c606ae221fa72bc46638",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_flash.h",
+                    "hash": "10be06c6e06fcf4eb11e236641948aed861898fea235c606ae221fa72bc46638",
+                    "size": 14303,
+                    "modified": 1761916418462.554
+                  }
+                },
+                "right": {
+                  "hash": "4091beefc5bf8b250f376d400f43ca028ef7378e1c7ba5c9eb5de64ec74231c0",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_gpio_ex.h",
+                    "hash": "4091beefc5bf8b250f376d400f43ca028ef7378e1c7ba5c9eb5de64ec74231c0",
+                    "size": 81141,
+                    "modified": 1761916418452.5254
+                  }
+                }
+              }
+            }
+          }
+        },
+        "right": {
+          "hash": "1ebae1963e3e514bb9198a4da75c5efdb3bac434d1f2459a23184b9948dca07d",
+          "left": {
+            "hash": "997df73fc45e3459d36d88866444c4e8fef1f52803e62d7ff2e6bf5e934bf5ae",
+            "left": {
+              "hash": "dca42339b8b24cdd7f774e2bbe71eb74e50ce05d7d27c6bf93ac25067bb3e50e",
+              "left": {
+                "hash": "3692df091d6172b6b2e0e1f7c95234ef2c065d43c31f7b13ad12dedda2cbb0cf",
+                "left": {
+                  "hash": "0b40fc83363b64d3c7396a202be7a914ceaa7735ab0fa81d566ed320102b23fb",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_gpio.h",
+                    "hash": "0b40fc83363b64d3c7396a202be7a914ceaa7735ab0fa81d566ed320102b23fb",
+                    "size": 13687,
+                    "modified": 1761916418480.5828
+                  }
+                },
+                "right": {
+                  "hash": "d46fb65afdc6181b0cea8f80db433d102099734183b1dbcffee4c0682f4ee112",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_i2c_ex.h",
+                    "hash": "d46fb65afdc6181b0cea8f80db433d102099734183b1dbcffee4c0682f4ee112",
+                    "size": 3089,
+                    "modified": 1761916418495.1123
+                  }
+                }
+              },
+              "right": {
+                "hash": "079f0b75d6e5e7491216d9cd59223a3b96558bea78cc015470e953c1bbd9960b",
+                "left": {
+                  "hash": "80d2996918dc151f7d0c17a025f13571cb60916ac560996471872dc3dfa58342",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_i2c.h",
+                    "hash": "80d2996918dc151f7d0c17a025f13571cb60916ac560996471872dc3dfa58342",
+                    "size": 35718,
+                    "modified": 1761916418475.072
+                  }
+                },
+                "right": {
+                  "hash": "1794b88c5e080858c0205a2e94340c0250ac9171b3a3f01cad6d050005a1b09d",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_pwr_ex.h",
+                    "hash": "1794b88c5e080858c0205a2e94340c0250ac9171b3a3f01cad6d050005a1b09d",
+                    "size": 15884,
+                    "modified": 1761916418484.6
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "e93211f6918245b0f713872dbcac2c572048963eee4ad001bc639ddff22d96a3",
+              "left": {
+                "hash": "1feef0fd29c2882e751adceedd5824586ffd3e0888a0dd35049cee4581c0890d",
+                "left": {
+                  "hash": "d6f6abc4af3d5a1ca59d886f5a9154e44f257a43af77c7f18173f160825ed6b5",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_pwr.h",
+                    "hash": "d6f6abc4af3d5a1ca59d886f5a9154e44f257a43af77c7f18173f160825ed6b5",
+                    "size": 14456,
+                    "modified": 1761916418481.592
+                  }
+                },
+                "right": {
+                  "hash": "eb6911d964b1cf8a83993b19c8feb9845e8793d7c0e5d643390b53207c8b078e",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_rcc.h",
+                    "hash": "eb6911d964b1cf8a83993b19c8feb9845e8793d7c0e5d643390b53207c8b078e",
+                    "size": 73468,
+                    "modified": 1761916418459.042
+                  }
+                }
+              },
+              "right": {
+                "hash": "3578ebea459a581909b383d68a78520665556b6f52d3ef43faeebf75c9825214",
+                "left": {
+                  "hash": "7beb87fff3de8e121925528c3a3ec97d3e66cd2f140e001c42c3b78a65822dcc",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_rtc_ex.h",
+                    "hash": "7beb87fff3de8e121925528c3a3ec97d3e66cd2f140e001c42c3b78a65822dcc",
+                    "size": 46059,
+                    "modified": 1761916418474.073
+                  }
+                },
+                "right": {
+                  "hash": "8ee9c9c9f1f511ddd25d181a7167a5b493c518c9af38c59ec62a31d567739036",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_rtc.h",
+                    "hash": "8ee9c9c9f1f511ddd25d181a7167a5b493c518c9af38c59ec62a31d567739036",
+                    "size": 39556,
+                    "modified": 1761916418450.517
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "hash": "9a154ce3d734264c2a8c2b925879ea6b0956aa34e961bdfb3e76e843428eb0b6",
+            "left": {
+              "hash": "cc1396352fc146a7e6fe9a821fd9700d4e8acd4423ad48da379cd93a4bf33771",
+              "left": {
+                "hash": "a2383e5fa95fff6de66b262b8743d4a485cbdf477b39b407eee7de80d2f14d80",
+                "left": {
+                  "hash": "aa6695d64677e8a7b46d719da3d81049290f42383c17e76271605bc68143fd1e",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_tim_ex.h",
+                    "hash": "aa6695d64677e8a7b46d719da3d81049290f42383c17e76271605bc68143fd1e",
+                    "size": 16732,
+                    "modified": 1761916418483.6
+                  }
+                },
+                "right": {
+                  "hash": "63f00354e2a5e8d3a8d211fc736517273e12b99a1eb782aa7a2670cb1264a16d",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_tim.h",
+                    "hash": "63f00354e2a5e8d3a8d211fc736517273e12b99a1eb782aa7a2670cb1264a16d",
+                    "size": 122010,
+                    "modified": 1761916418471.0603
+                  }
+                }
+              },
+              "right": {
+                "hash": "593e205873af4d8f04296bdfb840b541ab0d679e1b88e13a78fb792ecc7df629",
+                "left": {
+                  "hash": "42528bc9caa6e2fe96b7e6d7b3fcdf35d8d85ae38d33195a233e18a072f157a1",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_uart.h",
+                    "hash": "42528bc9caa6e2fe96b7e6d7b3fcdf35d8d85ae38d33195a233e18a072f157a1",
+                    "size": 45527,
+                    "modified": 1761916418491.104
+                  }
+                },
+                "right": {
+                  "hash": "6942f40453fee331e026179cfac4c0f24ffe6313fedcb68af9c3382f702dbaf5",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal.h",
+                    "hash": "6942f40453fee331e026179cfac4c0f24ffe6313fedcb68af9c3382f702dbaf5",
+                    "size": 12683,
+                    "modified": 1761916418460.5474
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "525469a00b3ef3ce30a05a6ac41e025f19c5a294f599ac9661d611d331f93720",
+              "left": {
+                "hash": "6914746ef77bc8c5c8d560dde4d31b9ecae8a58d0c97e78103cdd5729406aa35",
+                "left": {
+                  "hash": "95a518139f74d14a4477519b5172675347990e9fa637bd3948c69bd475bd7c88",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_bus.h",
+                    "hash": "95a518139f74d14a4477519b5172675347990e9fa637bd3948c69bd475bd7c88",
+                    "size": 99874,
+                    "modified": 1761916418489.599
+                  }
+                },
+                "right": {
+                  "hash": "d8b268ca207e51864d1a71ce14fff316c57d09e62a04d0c28310b4a1008e6f17",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_cortex.h",
+                    "hash": "d8b268ca207e51864d1a71ce14fff316c57d09e62a04d0c28310b4a1008e6f17",
+                    "size": 24301,
+                    "modified": 1761916418468.5554
+                  }
+                }
+              },
+              "right": {
+                "hash": "db45041ca3e0fe60121bd02b5f331f7cba96269b9b988888e888c0af124989a6",
+                "left": {
+                  "hash": "39e89050700e16304e04643e29c162b6aaa9f3bfe53880cd78c255ce46104e82",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_dma.h",
+                    "hash": "39e89050700e16304e04643e29c162b6aaa9f3bfe53880cd78c255ce46104e82",
+                    "size": 106997,
+                    "modified": 1761916418479.0732
+                  }
+                },
+                "right": {
+                  "hash": "6da580d41ebdcfd7349e29666a2e561c8e2c2e01f6e7ef29dfec6ebf6ae237df",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_exti.h",
+                    "hash": "6da580d41ebdcfd7349e29666a2e561c8e2c2e01f6e7ef29dfec6ebf6ae237df",
+                    "size": 34065,
+                    "modified": 1761916418461.5564
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "hash": "cb4b827f7f3dc9daf530d8c729947c9a422fc4b9175ae4e8ce98b2d8fd39c175",
+        "left": {
+          "hash": "925e554909eb27e79b566fde427cb1674b808d4f064aaba9131000d8e271593d",
+          "left": {
+            "hash": "27b0abe07968d2372793cd510ca67ecc1aa7c3c35ab0e80c282f4deec77857d5",
+            "left": {
+              "hash": "f1b4cf5962a696056d8de2db93df427410c7c0fef0de7af806d41c9266934756",
+              "left": {
+                "hash": "72197b07e101472bf590d47ae8d2b5391f224cc1a7dfb4c3217656c5644c1175",
+                "left": {
+                  "hash": "e46857f5f9a5f5a2d13ca2d6925dc9e66dfa7fc56a2cc72e54b891bdb88e2f16",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_gpio.h",
+                    "hash": "e46857f5f9a5f5a2d13ca2d6925dc9e66dfa7fc56a2cc72e54b891bdb88e2f16",
+                    "size": 37445,
+                    "modified": 1761916418491.104
+                  }
+                },
+                "right": {
+                  "hash": "3e2af1eab1a3e6f4c59f24b3c880b8de8b5deb03086bad482417230551c97a34",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_i2c.h",
+                    "hash": "3e2af1eab1a3e6f4c59f24b3c880b8de8b5deb03086bad482417230551c97a34",
+                    "size": 69359,
+                    "modified": 1761916418462.554
+                  }
+                }
+              },
+              "right": {
+                "hash": "5aad7e86b3da796bed3332adfd38af2541c44ce644de4281f27239111b535aa3",
+                "left": {
+                  "hash": "229af558bfeef8bb88d2224277b083c3b927c5c2612991fdeba00dad56255abc",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_pwr.h",
+                    "hash": "229af558bfeef8bb88d2224277b083c3b927c5c2612991fdeba00dad56255abc",
+                    "size": 31539,
+                    "modified": 1761916418473.0725
+                  }
+                },
+                "right": {
+                  "hash": "c4d24c2b7b8d799b8583eaf29db4ead644c4b772b116a6976912031c6c1d8903",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_rtc.h",
+                    "hash": "c4d24c2b7b8d799b8583eaf29db4ead644c4b772b116a6976912031c6c1d8903",
+                    "size": 138138,
+                    "modified": 1761916418486.6
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "adc63f856b520966cda134e02533e38b437c5173b6756e69d32a638cf61925ee",
+              "left": {
+                "hash": "2a1db540c95156dc6396cb646b06839a241966fe41f29cd3c29dc68b1f43ef60",
+                "left": {
+                  "hash": "d634a419a55e99b4a641fecc055e1f602d8a418bd7d822cf2f812a0965ac9a3e",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_system.h",
+                    "hash": "d634a419a55e99b4a641fecc055e1f602d8a418bd7d822cf2f812a0965ac9a3e",
+                    "size": 70672,
+                    "modified": 1761916418480.5828
+                  }
+                },
+                "right": {
+                  "hash": "0d7eb3fd74100ee33cf592c6edb2e340d85ac320364702a6cc1d0e9d22da66d2",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_tim.h",
+                    "hash": "0d7eb3fd74100ee33cf592c6edb2e340d85ac320364702a6cc1d0e9d22da66d2",
+                    "size": 174976,
+                    "modified": 1761916418487.599
+                  }
+                }
+              },
+              "right": {
+                "hash": "8f8c70d7fc10de39beb0e5a2c4f32d343b3e471353c442e72c49686e21ed2ca8",
+                "left": {
+                  "hash": "982c4448c49ddc7c6c71bd788e5354f05e96aca5e98edd0626f8ffcaefc65e79",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_usart.h",
+                    "hash": "982c4448c49ddc7c6c71bd788e5354f05e96aca5e98edd0626f8ffcaefc65e79",
+                    "size": 97617,
+                    "modified": 1761916418457.0337
+                  }
+                },
+                "right": {
+                  "hash": "535cb625cfcd461d6054549bf04d25ef939ec5754f77731a5f9fd92728280ded",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_ll_utils.h",
+                    "hash": "535cb625cfcd461d6054549bf04d25ef939ec5754f77731a5f9fd92728280ded",
+                    "size": 10642,
+                    "modified": 1761916418484.6
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "hash": "7f2205ca06868979c0222396eae892fd0363d8da7a803525a186a8b31393ae58",
+            "left": {
+              "hash": "5c7ed6897362f62a142d28c3502749a1616c20955bb3986d9ac1e3394f859d3c",
+              "left": {
+                "hash": "65b4cfaa683920059df404f33ddbc819d343e1bfc8a1f7521562cbb45d1962e7",
+                "left": {
+                  "hash": "9aaa0f19137d700616bec01a5a806786c24e3f3386120365c5d2addaa4055505",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_cortex.c",
+                    "hash": "9aaa0f19137d700616bec01a5a806786c24e3f3386120365c5d2addaa4055505",
+                    "size": 19368,
+                    "modified": 1761916418292.094
+                  }
+                },
+                "right": {
+                  "hash": "90cafb5a5b17a46b478770ef4abdc9a641cb395419abbb80f288138a63d44582",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dma_ex.c",
+                    "hash": "90cafb5a5b17a46b478770ef4abdc9a641cb395419abbb80f288138a63d44582",
+                    "size": 10274,
+                    "modified": 1761916418252.5
+                  }
+                }
+              },
+              "right": {
+                "hash": "9820b1eb3d52ea5b38d7adc9bdad986fae1b89177b449632a4daa70b7dc25cfb",
+                "left": {
+                  "hash": "a345a1b1fe0221c827d5ad21d5a0f5387296bc2c075e06e5b8539c23da5678e4",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dma.c",
+                    "hash": "a345a1b1fe0221c827d5ad21d5a0f5387296bc2c075e06e5b8539c23da5678e4",
+                    "size": 39525,
+                    "modified": 1761916418305.6216
+                  }
+                },
+                "right": {
+                  "hash": "f56651f86e5d89e8bba3bcb331353e00f291db15c902927a205d81bbe8951e6d",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_exti.c",
+                    "hash": "f56651f86e5d89e8bba3bcb331353e00f291db15c902927a205d81bbe8951e6d",
+                    "size": 15072,
+                    "modified": 1761916418248.9856
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "1eae254e7eed17afe92fe5a22185109d971a1db7c6d76fb99f88a823f667d9a4",
+              "left": {
+                "hash": "8257b41935a864e8357785e20409a16659be72081eadfe51818f1345d135dbf6",
+                "left": {
+                  "hash": "51a70deb9b19dd43f6f202430fae052f2deb26c39232c09c79230c8d8a61f773",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_flash_ex.c",
+                    "hash": "51a70deb9b19dd43f6f202430fae052f2deb26c39232c09c79230c8d8a61f773",
+                    "size": 49826,
+                    "modified": 1761916418285.584
+                  }
+                },
+                "right": {
+                  "hash": "d3b426e8cb9d617f9064d2b0cea2a1d02b7bb6a74cba3f094779d6e922e477e3",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_flash_ramfunc.c",
+                    "hash": "d3b426e8cb9d617f9064d2b0cea2a1d02b7bb6a74cba3f094779d6e922e477e3",
+                    "size": 5965,
+                    "modified": 1761916418272.0498
+                  }
+                }
+              },
+              "right": {
+                "hash": "e47b83896b55042682c2e1865b520d0dd527c7a65134754280d270216982f1c7",
+                "left": {
+                  "hash": "8bf12eeb6e6cfc12a17587ed6d761724e0835a4a3dc0f6b14a8d1ca068bcb55b",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_flash.c",
+                    "hash": "8bf12eeb6e6cfc12a17587ed6d761724e0835a4a3dc0f6b14a8d1ca068bcb55b",
+                    "size": 24084,
+                    "modified": 1761916418294.1
+                  }
+                },
+                "right": {
+                  "hash": "408908b15477b6ce2b0b9703caabcb053293d98f2f109d6e6940e076a6a3902b",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_gpio.c",
+                    "hash": "408908b15477b6ce2b0b9703caabcb053293d98f2f109d6e6940e076a6a3902b",
+                    "size": 18844,
+                    "modified": 1761916418252.5
+                  }
+                }
+              }
+            }
+          }
+        },
+        "right": {
+          "hash": "9db233c0204c8435243c7cc22b3329fef94ecd09aa6f7021b30293ffb02cf57c",
+          "left": {
+            "hash": "b925440193167e4a088b17789863a6b04fc1c50ed3e0499eac7b3a51f1051f31",
+            "left": {
+              "hash": "f8eec446cf608b6c70fed13373b3492efc110c2a94b1fc22c10721ebfae4f7db",
+              "left": {
+                "hash": "233051345c5068ada21c5c431071d491ff8ad01b65cb854ebef34fb6ad3f0055",
+                "left": {
+                  "hash": "6f0863aaf210e9f446f194c34035b59b7de4ad617743e7e94a0f7a4232c96596",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_i2c_ex.c",
+                    "hash": "6f0863aaf210e9f446f194c34035b59b7de4ad617743e7e94a0f7a4232c96596",
+                    "size": 5532,
+                    "modified": 1761916418262.5317
+                  }
+                },
+                "right": {
+                  "hash": "d3686886a87d018a6a5f26c9760fc7a80ad2d520b9e856916a983302fc6a3442",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_i2c.c",
+                    "hash": "d3686886a87d018a6a5f26c9760fc7a80ad2d520b9e856916a983302fc6a3442",
+                    "size": 248908,
+                    "modified": 1761916418266.541
+                  }
+                }
+              },
+              "right": {
+                "hash": "96ec11cbdfb7e46db51be19e9a0c5bbdfc0f2875b7fa5a1538920ae04c95ca28",
+                "left": {
+                  "hash": "4409dddc0d2019f918d0ddebecf659f06d4de3f9aa28566621a16ea47203331f",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_pwr_ex.c",
+                    "hash": "4409dddc0d2019f918d0ddebecf659f06d4de3f9aa28566621a16ea47203331f",
+                    "size": 22773,
+                    "modified": 1761916418287.5837
+                  }
+                },
+                "right": {
+                  "hash": "d779468a95df34421bf6c8417136a79aa910753381a644afa9ed10b185ae18b5",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_pwr.c",
+                    "hash": "d779468a95df34421bf6c8417136a79aa910753381a644afa9ed10b185ae18b5",
+                    "size": 21984,
+                    "modified": 1761916418308.6218
+                  }
+                }
+              }
+            },
+            "right": {
+              "hash": "3810fccd47225a2ed10ba37cb06a5c8fe82d609f129d41179c2cf3c195b5a785",
+              "left": {
+                "hash": "2e66c6347debc3e2cf47315dcf50b1e80b2fb2b4bb144f69bcd1a6951b83e8dd",
+                "left": {
+                  "hash": "526324811fa113c3eadfa84cd24ea5e607ad8e8bf003a2085456c04b734ca25e",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_rcc_ex.c",
+                    "hash": "526324811fa113c3eadfa84cd24ea5e607ad8e8bf003a2085456c04b734ca25e",
+                    "size": 156313,
+                    "modified": 1761916418255.5054
+                  }
+                },
+                "right": {
+                  "hash": "f3ac468e2f415adb74281107c0dec1448008950b64a7bb11c14cbe3ee1a936de",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_rcc.c",
+                    "hash": "f3ac468e2f415adb74281107c0dec1448008950b64a7bb11c14cbe3ee1a936de",
+                    "size": 42493,
+                    "modified": 1761916418282.5776
+                  }
+                }
+              },
+              "right": {
+                "hash": "94926f80d608d8c4697496b74e3905cad025829f7bf1aaf5f1eedfbcd5f0c85b",
+                "left": {
+                  "hash": "b976832f322691a673562e70f1b7356f9535a8223a1282ba04b9e179d4767fc9",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_rtc_ex.c",
+                    "hash": "b976832f322691a673562e70f1b7356f9535a8223a1282ba04b9e179d4767fc9",
+                    "size": 60543,
+                    "modified": 1761916418306.6216
+                  }
+                },
+                "right": {
+                  "hash": "b623b3aadf21e717c0553ae8d0b27934ac857f4e2f77f3e46100f8d9547fac79",
+                  "file": {
+                    "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_rtc.c",
+                    "hash": "b623b3aadf21e717c0553ae8d0b27934ac857f4e2f77f3e46100f8d9547fac79",
+                    "size": 67212,
+                    "modified": 1761916418295.0999
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "hash": "4a6d8928e4cb849cd77593a7b93ba2f623a6cb813242d9826a4d8e8e431d02a3",
+            "left": {
+              "hash": "f57ecf9ccafcfc285f44e4172ba9e93734a1b5f9f42393a0df15a87226013c7f",
+              "left": {
+                "hash": "4471b582d56545fbd48725401249b4a2a728ccc0d933b3f1a02e2b09dda8d8fa",
+                "file": {
+                  "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_tim_ex.c",
+                  "hash": "4471b582d56545fbd48725401249b4a2a728ccc0d933b3f1a02e2b09dda8d8fa",
+                  "size": 81598,
+                  "modified": 1761916418293.0996
+                }
+              },
+              "right": {
+                "hash": "a7dea3b10a771a380915007b9ece123654c6bd2a40f611102220df9bfdd143e4",
+                "file": {
+                  "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_tim.c",
+                  "hash": "a7dea3b10a771a380915007b9ece123654c6bd2a40f611102220df9bfdd143e4",
+                  "size": 244117,
+                  "modified": 1761916418246.9858
+                }
+              }
+            },
+            "right": {
+              "hash": "1f14f8cc2b1de562010649df82b842c1fcfb94916fdbfb06f3db980b77b3aa9f",
+              "left": {
+                "hash": "a74ed3a9a13a4fcbaada9e6f88f7d4fcabe2a75852a6ce4c09f8d4314a2e851a",
+                "file": {
+                  "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_uart.c",
+                  "hash": "a74ed3a9a13a4fcbaada9e6f88f7d4fcabe2a75852a6ce4c09f8d4314a2e851a",
+                  "size": 136921,
+                  "modified": 1761916418254.5056
+                }
+              },
+              "right": {
+                "hash": "97e715cda2a34bd564b59ce4ba9b16bd29651f8f229161105aaec666d76ea91a",
+                "file": {
+                  "path": "Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal.c",
+                  "hash": "97e715cda2a34bd564b59ce4ba9b16bd29651f8f229161105aaec666d76ea91a",
+                  "size": 19188,
+                  "modified": 1761916418287.5837
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

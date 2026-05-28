@@ -30,7 +30,7 @@
 #define STEER_DEAD     5.0f    // 死区阈值
 #define STEER_BASE     55.0f    // 基础速度百分比
 #define STEER_MAX_DIFF 80.0f    // 最大差速百分比
-#define STEER_KDAMP    0.075f    // 陀螺仪阻尼系数，抑制过冲和摆动
+#define STEER_KDAMP    0.0750f    // 陀螺仪阻尼系数，抑制过冲和摆动
 
 /* ==================== 全局变量声明 ==================== */
 
